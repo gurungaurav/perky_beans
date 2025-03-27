@@ -14,6 +14,9 @@ import Image from "next/image";
 import Link from "next/link";
 import bill from "@/assets/a.jpg";
 import Review from "@/components/ui/review";
+import AboutUs from "@/components/ui/about-us";
+import Journey from '../components/ui/journey';
+import Values from "@/components/ui/value";
 // Sample data
 const featuredProducts = [
   {
@@ -142,9 +145,15 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <Journey>
+      </Journey>
+
       <Review>
-        
       </Review>
+
+      <AboutUs>
+      </AboutUs>
       <footer className="bg-gray-900 text-gray-300 py-12 px-6 sm:px-10 md:px-20">
         <div className="">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
