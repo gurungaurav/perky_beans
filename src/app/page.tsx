@@ -1,18 +1,21 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import Navbar from "@/components/ui/navbar";
-import {
-  ChevronRight,
-  Coffee,
-  Facebook,
-  Instagram,
-  Star,
-  Twitter,
-} from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import bill from "@/assets/a.jpg";
+import bill from "@/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
+import Footer from "@/components/ui/footer";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+
 // Sample data
 const featuredProducts = [
   {
@@ -140,131 +143,201 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <CoffeeProductsSlider />
       </main>
-      <footer className="bg-gray-900 text-gray-300 py-12 px-6 sm:px-10 md:px-20">
-        <div className="">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Coffee className="h-6 w-6 text-amber-500" />
-                <span className="text-xl font-bold text-white">
-                  Perky Beans
-                </span>
-              </div>
-              <p className="text-sm mb-4">
-                Bringing exceptional coffee to people who appreciate quality and
-                sustainability.
-              </p>
-              <div className="flex gap-4">
-                <Link href="#" className="text-gray-400 hover:text-white">
-                  <Instagram className="h-5 w-5" />
-                </Link>
-                <Link href="#" className="text-gray-400 hover:text-white">
-                  <Twitter className="h-5 w-5" />
-                </Link>
-                <Link href="#" className="text-gray-400 hover:text-white">
-                  <Facebook className="h-5 w-5" />
-                </Link>
-              </div>
-            </div>
-            <div>
-              <h3 className="font-semibold text-white mb-4">Shop</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    All Products
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Subscriptions
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Coffee Beans
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Brewing Equipment
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Gift Cards
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-white mb-4">Company</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Careers
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Press
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Sustainability
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-white mb-4">Support</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    FAQs
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Shipping & Returns
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Track Order
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className="text-sm hover:text-white">
-                    Privacy Policy
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
-            <p>
-              &copy; {new Date().getFullYear()} Brew Haven. All rights reserved.
-            </p>
-          </div>
+      <Footer />
+    </div>
+  );
+}
+
+// Coffee product type definition
+type CoffeeProduct = {
+  id: number;
+  name: string;
+  origin: string;
+  roastLevel: string;
+  price: number;
+  rating: number;
+  description: string;
+  image: string;
+};
+
+// Sample coffee products data
+const coffeeProducts: CoffeeProduct[] = [
+  {
+    id: 1,
+    name: "Ethiopian Yirgacheffe",
+    origin: "Ethiopia",
+    roastLevel: "Light",
+    price: 16.99,
+    rating: 4.8,
+    description:
+      "Bright and fruity with notes of citrus, berries, and floral undertones.",
+    image: "/placeholder.svg?height=200&width=200",
+  },
+  {
+    id: 2,
+    name: "Colombian Supremo",
+    origin: "Colombia",
+    roastLevel: "Medium",
+    price: 14.99,
+    rating: 4.6,
+    description:
+      "Well-balanced with caramel sweetness, nutty notes, and mild acidity.",
+    image: "/placeholder.svg?height=200&width=200",
+  },
+  {
+    id: 3,
+    name: "Sumatra Mandheling",
+    origin: "Indonesia",
+    roastLevel: "Dark",
+    price: 15.99,
+    rating: 4.7,
+    description: "Full-bodied with earthy, herbal notes and low acidity.",
+    image: "/placeholder.svg?height=200&width=200",
+  },
+  {
+    id: 4,
+    name: "Guatemalan Antigua",
+    origin: "Guatemala",
+    roastLevel: "Medium",
+    price: 17.99,
+    rating: 4.9,
+    description:
+      "Complex flavor with chocolate notes, spicy undertones, and smooth finish.",
+    image: "/placeholder.svg?height=200&width=200",
+  },
+  {
+    id: 5,
+    name: "Costa Rican Tarrazu",
+    origin: "Costa Rica",
+    roastLevel: "Medium-Light",
+    price: 18.99,
+    rating: 4.7,
+    description:
+      "Bright with crisp acidity, notes of honey, citrus, and a clean finish.",
+    image: "/placeholder.svg?height=200&width=200",
+  },
+  {
+    id: 6,
+    name: "Kenya AA",
+    origin: "Kenya",
+    roastLevel: "Medium",
+    price: 19.99,
+    rating: 4.8,
+    description:
+      "Bold and vibrant with wine-like acidity and notes of blackcurrant and tomato.",
+    image: "/placeholder.svg?height=200&width=200",
+  },
+];
+
+export function CoffeeProductsSlider() {
+  // Render star rating
+  const renderRating = (rating: number) => {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    const stars = [];
+
+    for (let i = 0; i < 5; i++) {
+      if (i < fullStars) {
+        stars.push(
+          <Star key={i} className="h-4 w-4 fill-amber-500 text-amber-500" />
+        );
+      } else if (i === fullStars && hasHalfStar) {
+        stars.push(
+          <Star
+            key={i}
+            className="h-4 w-4 fill-amber-500 text-amber-500 half-filled"
+          />
+        );
+      } else {
+        stars.push(<Star key={i} className="h-4 w-4 text-muted-foreground" />);
+      }
+    }
+
+    return stars;
+  };
+
+  return (
+    <div className="w-full py-12 px-6 sm:px-10 md:px-20 bg-[#f8f5f2]">
+      <div className="">
+        <div className="flex flex-col items-center space-y-3 text-center mb-6">
+          <h2 className="text-2xl font-bold tracking-tighter sm:text-3xl text-[#5c3d2e]">
+            Premium Coffee Selection
+          </h2>
+          <p className="max-w-[600px] text-sm text-muted-foreground text-[#8b7e74]">
+            Discover our carefully curated collection of specialty coffees from
+            around the world.
+          </p>
         </div>
-      </footer>
+
+        {/* shadcn/ui Carousel */}
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
+            {coffeeProducts.map((product) => (
+              <CarouselItem
+                key={product.id}
+                className="pl-2 md:pl-4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
+              >
+                <Card className="overflow-hidden transition-all duration-200 hover:shadow-md h-full">
+                  <div className="relative overflow-hidden bg-[#e6ddd6] h-36">
+                    <Image
+                      src={product.image || "/placeholder.svg"}
+                      alt={product.name}
+                      fill
+                      className="object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                    <Badge className="absolute top-2 right-2 bg-[#5c3d2e] hover:bg-[#4a3121] text-xs">
+                      {product.roastLevel}
+                    </Badge>
+                  </div>
+                  <CardContent className="p-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-sm text-[#3c2a21] line-clamp-1">
+                          {product.name}
+                        </h3>
+                        <p className="font-semibold text-xs">
+                          ${product.price.toFixed(2)}
+                        </p>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Origin: {product.origin}
+                      </p>
+                      <div className="flex items-center space-x-0.5">
+                        {renderRating(product.rating)}
+                        <span className="text-xs text-muted-foreground ml-1">
+                          ({product.rating})
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted-foreground line-clamp-2 mt-1">
+                        {product.description}
+                      </p>
+                    </div>
+                  </CardContent>
+                  <CardFooter className="p-3 pt-0">
+                    <Button className="w-full bg-[#5c3d2e] hover:bg-[#4a3121] text-xs h-7">
+                      Add to Cart
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+          {/* <div className="flex justify-center mt-4 space-x-2">
+            <CarouselPrevious className="relative inset-0 translate-y-0 bg-[#5c3d2e] hover:bg-[#4a3121] text-white h-8 w-8" />
+            <CarouselNext className="relative inset-0 translate-y-0 bg-[#5c3d2e] hover:bg-[#4a3121] text-white h-8 w-8" />
+          </div> */}
+        </Carousel>
+      </div>
     </div>
   );
 }
