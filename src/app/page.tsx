@@ -13,6 +13,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import bill from "@/assets/a.jpg";
+import Review from "@/components/ui/review";
 // Sample data
 const featuredProducts = [
   {
@@ -102,7 +103,7 @@ const testimonials = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen w-full ">
+    <div className="flex flex-col min-h-screen w-full ">      {/* navbar section */}
       <Navbar />
       <main className=" ">
         <section className="relative px-6 sm:px-10 md:px-20">
@@ -141,6 +142,9 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <Review>
+        
+      </Review>
       <footer className="bg-gray-900 text-gray-300 py-12 px-6 sm:px-10 md:px-20">
         <div className="">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
