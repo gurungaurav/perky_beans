@@ -16,8 +16,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <Coffee className="h-6 w-6 text-amber-500" />
-              <span className="text-xl font-bold text-white">Perky Beans</span>
+              <Coffee className="h-6 w-6 text-green-700" />
+              <span className="text-xl font-bold text-white">PerkyBeans</span>
             </div>
             <p className="text-sm mb-4">
               Bringing exceptional coffee to people who appreciate quality and
@@ -128,7 +128,7 @@ export default function Footer() {
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
           <p>
-            &copy; {new Date().getFullYear()} Brew Haven. All rights reserved.
+            &copy; {new Date().getFullYear()} Perky Beans. All rights reserved.
           </p>
         </div>
       </div>

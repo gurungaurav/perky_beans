@@ -9,7 +9,7 @@ export default function Navbar() {
     const handleScroll = () => {
       const heroSectionHeight =
         document.querySelector("section.relative")?.offsetHeight || 0;
-      setIsScrolled(window.scrollY > heroSectionHeight);
+      setIsScrolled(window.scrollY > heroSectionHeight * 0.6);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -19,7 +19,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed w-full top-0 z-40 transition-colors duration-500 text-white px-6 sm:px-10 md:px-20 ${
-        isScrolled ? "bg-black  opacity-65 " : "bg-transparent"
+        isScrolled ? " bg-[rgba(22,22,23,0.5)]" : "bg-transparent"
       }`}
     >
       {" "}
@@ -45,8 +45,8 @@ export default function Navbar() {
           </Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Coffee className="h-6 w-6" />
-          <span className="text-xl font-bold">Beans</span>
+          <Coffee className="h-6 w-6 text-green-700" />
+          <span className="text-xl font-bold">PerkyBeans</span>
         </div>
         <nav className="hidden md:flex items-center gap-6">
           <Link

@@ -93,8 +93,8 @@ export default function Review() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 bg-white">
-      <h1 className="text-3xl font-bold text-center mb-2 text-black">
+    <div className="max-w-7xl mx-auto px-4 py-8 ">
+      <h1 className="text-3xl font-bold text-center mb-2 text-green-800">
         What Our Customers Say
       </h1>
 
@@ -127,7 +127,7 @@ export default function Review() {
                       {review.name}
                     </h3>
                     {review.verified && (
-                      <Badge className="ml-2 bg-blue-500 text-white">
+                      <Badge className="ml-2 bg-green-800 text-white">
                         Verified
                       </Badge>
                     )}

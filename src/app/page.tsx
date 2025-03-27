@@ -2,11 +2,8 @@
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/ui/navbar";
 import Image from "next/image";
-import bill from "@/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
 import Footer from "@/components/ui/footer";
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Carousel,
@@ -16,93 +13,9 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Review from "@/components/ui/review";
-
-// Sample data
-const featuredProducts = [
-  {
-    id: 1,
-    name: "Ethiopian Yirgacheffe",
-    description:
-      "Bright, fruity notes with a floral aroma. Medium roast with hints of citrus and berries.",
-    price: 16.99,
-    rating: 4.8,
-    image: "/placeholder.svg?height=400&width=400",
-  },
-  {
-    id: 2,
-    name: "Colombian Supremo",
-    description:
-      "Well-balanced with a smooth, rich flavor. Medium-dark roast with caramel sweetness.",
-    price: 15.99,
-    rating: 4.7,
-    image: "/placeholder.svg?height=400&width=400",
-  },
-  {
-    id: 3,
-    name: "Sumatra Mandheling",
-    description:
-      "Bold, earthy flavor with low acidity. Dark roast with notes of chocolate and spice.",
-    price: 17.99,
-    rating: 4.9,
-    image: "/placeholder.svg?height=400&width=400",
-  },
-];
-
-const brewingGuides = [
-  {
-    id: 1,
-    title: "French Press",
-    description:
-      "Master the art of French Press brewing for a rich, full-bodied cup.",
-    image: "/placeholder.svg?height=225&width=400",
-  },
-  {
-    id: 2,
-    title: "Pour Over",
-    description: "Learn the precision technique for a clean, flavorful brew.",
-    image: "/placeholder.svg?height=225&width=400",
-  },
-  {
-    id: 3,
-    title: "Espresso",
-    description:
-      "Perfect your espresso shot for the ultimate coffee experience.",
-    image: "/placeholder.svg?height=225&width=400",
-  },
-  {
-    id: 4,
-    title: "Cold Brew",
-    description: "Create smooth, low-acid coffee perfect for hot summer days.",
-    image: "/placeholder.svg?height=225&width=400",
-  },
-];
-
-const testimonials = [
-  {
-    id: 1,
-    name: "Sarah Johnson",
-    location: "New York, NY",
-    rating: 5,
-    text: "The Ethiopian Yirgacheffe is absolutely divine! The fruity notes really shine through. I've been a subscriber for over a year now and the quality is consistently excellent.",
-    avatar: "/placeholder.svg?height=40&width=40",
-  },
-  {
-    id: 2,
-    name: "Michael Chen",
-    location: "Seattle, WA",
-    rating: 5,
-    text: "As a coffee enthusiast, I'm extremely picky about my beans. Brew Haven's attention to freshness and roasting is unmatched. Their subscription service is a game-changer.",
-    avatar: "/placeholder.svg?height=40&width=40",
-  },
-  {
-    id: 3,
-    name: "Emma Rodriguez",
-    location: "Austin, TX",
-    rating: 4,
-    text: "The brewing guides helped me improve my coffee game significantly. The Colombian Supremo has become my go-to morning brew. Fast shipping and beautiful packaging too!",
-    avatar: "/placeholder.svg?height=40&width=40",
-  },
-];
+import AboutUs from "@/components/ui/about-us";
+import Journey from "@/components/ui/journey";
+import bill from "@/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
 
 export default function Home() {
   return (
@@ -111,28 +24,28 @@ export default function Home() {
       {/* navbar section */}
       <Navbar />
       <main className=" ">
-        <section className="relative px-6 sm:px-10 md:px-20">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src={bill}
-              alt="Coffee beans background"
-              fill
-              className="object-cover brightness-50"
-              priority
-            />
-          </div>
+        <section
+          className="relative px-6 sm:px-10 md:px-20 "
+          style={{
+            backgroundImage:
+              'url("/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg")', // Update the path here
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundAttachment: "fixed", // Fix the background for this section
+          }}
+        >
           <div className=" relative z-10 py-24 md:py-32 lg:py-40 ">
             <div className="max-w-2xl text-white">
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
                 Discover the Perfect{" "}
-                <span className="text-amber-400">Coffee</span> Experience
+                <span className="text-green-800">Coffee</span> Experience
               </h1>
               <p className="mt-6 text-lg text-gray-200">
                 Ethically sourced, expertly roasted, and delivered fresh to your
                 door. Experience coffee the way it was meant to be.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-amber-600 hover:bg-amber-700">
+                <Button size="lg" className="">
                   Shop Now
                 </Button>
                 <Button
@@ -147,6 +60,9 @@ export default function Home() {
           </div>
         </section>
         <CoffeeProductsSlider />
+        <Journey />
+        <AboutUs />
+
         <Review />
       </main>
       <Footer />
@@ -266,7 +182,7 @@ export function CoffeeProductsSlider() {
     <div className="w-full py-12 px-6 sm:px-10 md:px-20 ">
       <div className="">
         <div className="flex flex-col items-center space-y-3 text-center mb-6">
-          <h2 className="text-2xl font-bold tracking-tighter sm:text-3xl text-[#5c3d2e]">
+          <h2 className="text-2xl font-bold tracking-tighter sm:text-3xl text-green-800">
             Premium Coffee Selection
           </h2>
           <p className="max-w-[600px] text-sm text-muted-foreground text-[#8b7e74]">
@@ -327,9 +243,7 @@ export function CoffeeProductsSlider() {
                     </div>
                   </div>
                   <div className="p-3 pt-0">
-                    <Button className="w-full bg-amber-600 hover:bg-amber-700 text-sm cursor-pointer">
-                      Add to Cart
-                    </Button>
+                    <Button className="w-full ">Add to Cart</Button>
                   </div>
                 </div>
               </CarouselItem>
