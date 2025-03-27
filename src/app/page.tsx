@@ -15,6 +15,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import Review from "@/components/ui/review";
 
 // Sample data
 const featuredProducts = [
@@ -106,6 +107,8 @@ const testimonials = [
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen w-full ">
+      {" "}
+      {/* navbar section */}
       <Navbar />
       <main className=" ">
         <section className="relative px-6 sm:px-10 md:px-20">
@@ -144,6 +147,7 @@ export default function Home() {
           </div>
         </section>
         <CoffeeProductsSlider />
+        <Review />
       </main>
       <Footer />
     </div>
@@ -173,7 +177,7 @@ const coffeeProducts: CoffeeProduct[] = [
     rating: 4.8,
     description:
       "Bright and fruity with notes of citrus, berries, and floral undertones.",
-    image: "/placeholder.svg?height=200&width=200",
+    image: bill,
   },
   {
     id: 2,
@@ -184,7 +188,7 @@ const coffeeProducts: CoffeeProduct[] = [
     rating: 4.6,
     description:
       "Well-balanced with caramel sweetness, nutty notes, and mild acidity.",
-    image: "/placeholder.svg?height=200&width=200",
+    image: bill,
   },
   {
     id: 3,
@@ -259,7 +263,7 @@ export function CoffeeProductsSlider() {
   };
 
   return (
-    <div className="w-full py-12 px-6 sm:px-10 md:px-20 bg-[#f8f5f2]">
+    <div className="w-full py-12 px-6 sm:px-10 md:px-20 ">
       <div className="">
         <div className="flex flex-col items-center space-y-3 text-center mb-6">
           <h2 className="text-2xl font-bold tracking-tighter sm:text-3xl text-[#5c3d2e]">
@@ -279,32 +283,33 @@ export function CoffeeProductsSlider() {
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-2 md:-ml-4">
+          <CarouselContent className="">
             {coffeeProducts.map((product) => (
               <CarouselItem
                 key={product.id}
-                className="pl-2 md:pl-4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
+                className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
               >
-                <Card className="overflow-hidden transition-all duration-200 hover:shadow-md h-full">
-                  <div className="relative overflow-hidden bg-[#e6ddd6] h-36">
+                {" "}
+                <div className="overflow-hidden transition-all duration-200 hover:shadow-md h-full cursor-pointer border rounded-md">
+                  <div className="relative overflow-hidden bg-[#e6ddd6] h-52">
                     <Image
                       src={product.image || "/placeholder.svg"}
                       alt={product.name}
                       fill
-                      className="object-cover transition-transform duration-300 hover:scale-105"
+                      className="object-cover transition-transform duration-300 hover:scale-105 w-full h-full"
                     />
                     <Badge className="absolute top-2 right-2 bg-[#5c3d2e] hover:bg-[#4a3121] text-xs">
                       {product.roastLevel}
                     </Badge>
                   </div>
-                  <CardContent className="p-3">
+                  <div className="p-3">
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
                         <h3 className="font-bold text-sm text-[#3c2a21] line-clamp-1">
                           {product.name}
                         </h3>
                         <p className="font-semibold text-xs">
-                          ${product.price.toFixed(2)}
+                          NPR {product.price.toFixed(2)}
                         </p>
                       </div>
                       <p className="text-xs text-muted-foreground">
@@ -316,22 +321,22 @@ export function CoffeeProductsSlider() {
                           ({product.rating})
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground line-clamp-2 mt-1">
+                      <p className="text-xs text-muted-foreground line-clamp-2 mt-1 h-8">
                         {product.description}
                       </p>
                     </div>
-                  </CardContent>
-                  <CardFooter className="p-3 pt-0">
-                    <Button className="w-full bg-[#5c3d2e] hover:bg-[#4a3121] text-xs h-7">
+                  </div>
+                  <div className="p-3 pt-0">
+                    <Button className="w-full bg-amber-600 hover:bg-amber-700 text-sm cursor-pointer">
                       Add to Cart
                     </Button>
-                  </CardFooter>
-                </Card>
+                  </div>
+                </div>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="cursor-pointer" />
+          <CarouselNext className="cursor-pointer" />
           {/* <div className="flex justify-center mt-4 space-x-2">
             <CarouselPrevious className="relative inset-0 translate-y-0 bg-[#5c3d2e] hover:bg-[#4a3121] text-white h-8 w-8" />
             <CarouselNext className="relative inset-0 translate-y-0 bg-[#5c3d2e] hover:bg-[#4a3121] text-white h-8 w-8" />
