@@ -15,9 +15,12 @@ import {
 import Review from "@/components/ui/review";
 import AboutUs from "@/components/ui/about-us";
 import Journey from "@/components/ui/journey";
-import bill from "@/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
+import bill from "../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
+import { getBlogPosts } from "@/actions/blog-actions";
 
 export default function Home() {
+  const blogs = getBlogPosts();
+
   return (
     <div className="flex flex-col min-h-screen w-full ">
       {" "}
