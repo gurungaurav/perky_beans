@@ -1,9 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import Navbar from "@/components/ui/navbar";
 import Image from "next/image";
-import Footer from "@/components/ui/footer";
-import { Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Carousel,
@@ -12,63 +10,114 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import Review from "@/components/ui/review";
-import AboutUs from "@/components/ui/about-us";
-import Journey from "@/components/ui/journey";
 import bill from "../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
-import { getBlogPosts } from "@/actions/blog-actions";
+import Link from "next/link";
+import heroPic from "../../public/assets/hero.jpg";
+import QuickInfo from "./_components/home/quick-info";
+import { Testimonials } from "./_components/home/testimonials";
+import ProductCard from "@/components/productCard";
+import post1 from "../../public/assets/1.jpg";
+import post2 from "../../public/assets/2.jpg";
+import post3 from "../../public/assets/sasa.jpg";
+import post4 from "../../public/assets/ssss.jpg";
+
+const instagramPosts = [
+  {
+    id: 1,
+    image: post1,
+    caption: "Our barista crafting the perfect latte art.",
+  },
+  {
+    id: 2,
+    image: post2,
+    caption: "Freshly baked pastries ready for you.",
+  },
+  {
+    id: 3,
+    image: post3,
+    caption: "A cozy corner of our café, perfect for reading.",
+  },
+  {
+    id: 4,
+    image: post4,
+    caption: "Join us for our weekend coffee tasting event!",
+  },
+];
 
 export default function Home() {
-  const blogs = getBlogPosts();
+  // const blogs = getBlogPosts();
 
   return (
     <div className="flex flex-col min-h-screen w-full ">
       {" "}
       {/* navbar section */}
-      <Navbar />
       <main className=" ">
-        <section
-          className="relative px-6 sm:px-10 md:px-20 "
-          style={{
-            backgroundImage:
-              'url("/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg")', // Update the path here
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundAttachment: "fixed", // Fix the background for this section
-          }}
-        >
-          <div className=" relative z-10 py-24 md:py-32 lg:py-40 ">
-            <div className="max-w-2xl text-white">
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-                Discover the Perfect{" "}
-                <span className="text-green-800">Coffee</span> Experience
-              </h1>
-              <p className="mt-6 text-lg text-gray-200">
-                Ethically sourced, expertly roasted, and delivered fresh to your
-                door. Experience coffee the way it was meant to be.
+        <HeroSection />
+        <QuickInfo />
+        <AboutSection />
+        <FeaturedMenu />
+        <Testimonials />
+        {/* Instagram Feed */}
+        <section className="py-16 ">
+          <div className="container mx-auto px-4 space-y-12 md:space-y-16">
+            <div className="text-center ">
+              <h2 className="text-3xl md:text-4xl  font-bold  mb-4">
+                Follow Our Journey
+              </h2>
+              <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+                Join us on Instagram for daily doses of coffee inspiration,
+                behind-the-scenes moments, and special announcements.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="">
-                  Shop Now
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-white border-white hover:bg-white/10"
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {instagramPosts.map((item) => (
+                <div
+                  key={item.id}
+                  className="relative aspect-square overflow-hidden rounded-lg"
                 >
-                  Learn More
-                </Button>
-              </div>
+                  <Image
+                    src={item.image}
+                    alt={`Instagram post ${item.caption}`}
+                    fill
+                    className="object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="text-center ">
+              <Button className="  px-8 py-6 text-base">
+                <Link href="/gallery" className="flex  items-center  ">
+                  View more on Gallery
+                </Link>
+              </Button>
             </div>
           </div>
         </section>
-        <CoffeeProductsSlider />
-        <Journey />
-        <AboutUs />
 
-        <Review />
+        {/* Newsletter */}
+        <section className="py-16 bg-green-950 text-white">
+          <div className="container mx-auto px-4">
+            <div className="max-w-2xl mx-auto text-center">
+              <h2 className="text-3xl md:text-4xl  font-bold mb-4">
+                Join Our Community
+              </h2>
+              <p className="text-lg mb-8">
+                Subscribe to our newsletter for exclusive offers, new menu
+                items, and café events.
+              </p>
+              <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  className="px-4 py-3 rounded-md flex-1 text-black bg-white"
+                  required
+                />
+                <Button className=" px-8 py-6 text-base">Subscribe</Button>
+              </form>
+            </div>
+          </div>
+        </section>
       </main>
-      <Footer />
     </div>
   );
 }
@@ -107,7 +156,7 @@ const coffeeProducts: CoffeeProduct[] = [
     rating: 4.6,
     description:
       "Well-balanced with caramel sweetness, nutty notes, and mild acidity.",
-    image: bill,
+    image: post1,
   },
   {
     id: 3,
@@ -117,7 +166,7 @@ const coffeeProducts: CoffeeProduct[] = [
     price: 15.99,
     rating: 4.7,
     description: "Full-bodied with earthy, herbal notes and low acidity.",
-    image: "/placeholder.svg?height=200&width=200",
+    image: post2,
   },
   {
     id: 4,
@@ -128,29 +177,7 @@ const coffeeProducts: CoffeeProduct[] = [
     rating: 4.9,
     description:
       "Complex flavor with chocolate notes, spicy undertones, and smooth finish.",
-    image: "/placeholder.svg?height=200&width=200",
-  },
-  {
-    id: 5,
-    name: "Costa Rican Tarrazu",
-    origin: "Costa Rica",
-    roastLevel: "Medium-Light",
-    price: 18.99,
-    rating: 4.7,
-    description:
-      "Bright with crisp acidity, notes of honey, citrus, and a clean finish.",
-    image: "/placeholder.svg?height=200&width=200",
-  },
-  {
-    id: 6,
-    name: "Kenya AA",
-    origin: "Kenya",
-    roastLevel: "Medium",
-    price: 19.99,
-    rating: 4.8,
-    description:
-      "Bold and vibrant with wine-like acidity and notes of blackcurrant and tomato.",
-    image: "/placeholder.svg?height=200&width=200",
+    image: post3,
   },
 ];
 
@@ -245,9 +272,6 @@ export function CoffeeProductsSlider() {
                       </p>
                     </div>
                   </div>
-                  <div className="p-3 pt-0">
-                    <Button className="w-full ">Add to Cart</Button>
-                  </div>
                 </div>
               </CarouselItem>
             ))}
@@ -263,3 +287,186 @@ export function CoffeeProductsSlider() {
     </div>
   );
 }
+
+function HeroSection() {
+  return (
+    <div className="relative w-full h-[85vh] overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
+      <Image
+        src={heroPic}
+        alt="Perky Beans Café interior"
+        fill
+        className="object-cover"
+        priority
+      />
+      <section className="relative"></section>
+      <div className="relative z-20 container mx-auto px-4 h-full flex flex-col justify-center items-start">
+        <div className="max-w-2xl animate-fadeIn">
+          <span className="inline-block px-4 py-1 mb-6 text-sm font-medium bg-white/10 backdrop-blur-sm text-white rounded-md">
+            Established 2008
+          </span>
+          <h1 className=" text-4xl  sm:text-5xl md:text-6xl  font-bold text-white mb-6 leading-tight">
+            Where Coffee <span className="text-sage-300">Meets</span> Community
+          </h1>
+          <p className="text-lg md:text-2xl text-white/90 max-w-xl mb-10 leading-relaxed">
+            A cozy retreat serving specialty coffee and homemade treats in the
+            heart of the city.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 ">
+            <Button
+              asChild
+              size="lg"
+              className=" text-white px-8 py-6 text-base "
+            >
+              <Link href="/menu">Explore Our Menu</Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="text-white border-white hover:bg-white/10 px-8 py-6 text-base"
+            >
+              <Link href="/contact">Find Us</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-black/40 to-transparent z-5"></div>
+    </div>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section className="py-16 bg-green-50">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+          <h2 className="block lg:hidden text-3xl md:text-5xl  font-bold text-sage-900 ">
+            Our Story
+          </h2>
+          <div className="relative h-[300px] md:h-[400px] rounded-lg overflow-hidden">
+            <Image
+              src={bill}
+              alt="Barista preparing coffee"
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div className="space-y-6">
+            <h2 className="hidden lg:block text-3xl md:text-5xl  font-bold text-sage-900 ">
+              Our Story
+            </h2>
+            <p className="text-lg text-gray-700 mb-6">
+              Perky Beans was born from a passion for exceptional coffee and a
+              desire to create a warm, welcoming space for our community. Since
+              2015, we've been serving specialty coffee and homemade treats made
+              with love and the finest ingredients.
+            </p>
+            <p className="text-lg text-gray-700 ">
+              Our rustic-chic café offers a cozy retreat from the hustle and
+              bustle of everyday life. Whether you're catching up with friends,
+              working remotely, or simply enjoying a moment of solitude, we're
+              here to make your experience memorable.
+            </p>
+            <div className="flex justify-center lg:justify-start pt-6 lg:mt-0">
+              <Button size={"lg"} className="px-8 py-6 text-base">
+                <Link href="/about">Learn More</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FeaturedMenu() {
+  return (
+    <section className="py-16 bg-white relative overflow-hidden">
+      {/* Decorative elements */}
+      <div
+        className="absolute top-0 left-0 w-full h-20 bg-green-50"
+        style={{
+          clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 0)",
+        }}
+      ></div>
+      <div
+        className="absolute bottom-0 right-0 w-full h-20 bg-green-50"
+        style={{
+          clipPath: "polygon(100% 100%, 0 100%, 100% 0)",
+        }}
+      ></div>
+
+      <div className="container mx-auto px-4 relative z-10 space-y-12 md:space-y-16">
+        <div className="max-w-xl mx-auto text-center ">
+          <span className="inline-block px-3 py-1 bg-sage-100 text-sage-800 rounded-full text-sm font-medium mb-4">
+            Handcrafted with Love
+          </span>
+          <h2 className="text-3xl md:text-5xl  font-bold text-sage-900 mb-6">
+            Our Menu Highlights
+          </h2>
+          <p className="text-lg text-gray-700">
+            Discover our most loved coffee creations and homemade treats,
+            crafted with care using the finest ingredients from local suppliers.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {coffeeProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              name={product.name}
+              origin={product.origin}
+              roastLevel={product.roastLevel}
+              price={product.price}
+              description={product.description}
+              image={product.image}
+            />
+          ))}
+        </div>
+
+        <div className="text-center ">
+          <Button className="  px-8 py-6 text-base">
+            <Link href="/menu" className="flex  items-center  ">
+              View Full Menu
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const featuredItems = [
+  {
+    name: "Signature Latte",
+    description:
+      "Our house specialty with vanilla and caramel notes, topped with artisanal foam art",
+    price: "$5.25",
+    image: "/placeholder.svg?height=400&width=400&text=Latte",
+    tag: "Bestseller",
+  },
+  {
+    name: "Avocado Toast",
+    description:
+      "Locally-sourced sourdough with smashed avocado, heirloom tomatoes and microgreens",
+    price: "$9.50",
+    image: "/placeholder.svg?height=400&width=400&text=Avocado+Toast",
+    tag: "Vegan",
+  },
+  {
+    name: "Blueberry Muffin",
+    description:
+      "Freshly baked with organic wild blueberries and topped with a crunchy streusel",
+    price: "$4.25",
+    image: "/placeholder.svg?height=400&width=400&text=Muffin",
+    tag: "Homemade",
+  },
+  {
+    name: "Cold Brew",
+    description:
+      "Small-batch steeped for 18 hours for a smooth, rich finish with chocolate notes",
+    price: "$5.00",
+    image: "/placeholder.svg?height=400&width=400&text=Cold+Brew",
+    tag: "Refreshing",
+  },
+];

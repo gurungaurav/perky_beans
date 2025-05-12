@@ -1,0 +1,79 @@
+{
+  "gallery": [
+    {
+      "id": "cafe",
+      "title": "Cafe",
+      "description": "A cozy cafe with a warm atmosphere.",
+      "images": [
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "Cafe interior with wooden furniture",
+          "caption": "A cozy corner with a view"
+        },
+        {
+          "src": "/assets/1.jpg",
+          "alt": "Barista preparing coffee",
+          "caption": "Crafting the perfect brew"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "Customers enjoying their drinks",
+          "caption": "A lively atmosphere"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "Cafe with outdoor seating",
+          "caption": "Enjoying the sun with a cup of coffee"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A selection of pastries on display",
+          "caption": "Freshly baked delights"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A barista pouring latte art",
+          "caption": "Creating a masterpiece in a cup"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A cozy reading nook in the cafe",
+          "caption": "A perfect spot to unwind"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Good company and great coffee"
+        }
+      ]
+    },
+
+    {
+      "id": "food&drink",
+      "title": "Food & Drink",
+      "description": "A collection of delicious food and drinks.",
+      "images": [
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A plate of pasta with fresh herbs",
+          "caption": "A classic Italian dish"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A refreshing cocktail with fruits",
+          "caption": "A tropical escape in a glass"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A dessert platter with various sweets",
+          "caption": "A sweet ending to a perfect meal"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A gourmet burger with fries",
+          "caption": "A classic favorite with a twist"
+        }
+      ]
+    }
+  ]
+}
