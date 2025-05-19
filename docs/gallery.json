@@ -44,34 +44,26 @@
           "src": "/assets/hero.jpg",
           "alt": "A group of friends enjoying coffee",
           "caption": "Good company and great coffee"
-        }
-      ]
-    },
-
-    {
-      "id": "food&drink",
-      "title": "Food & Drink",
-      "description": "A collection of delicious food and drinks.",
-      "images": [
-        {
-          "src": "/assets/hero.jpg",
-          "alt": "A plate of pasta with fresh herbs",
-          "caption": "A classic Italian dish"
         },
         {
           "src": "/assets/hero.jpg",
-          "alt": "A refreshing cocktail with fruits",
-          "caption": "A tropical escape in a glass"
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Good company and great coffee"
         },
         {
           "src": "/assets/hero.jpg",
-          "alt": "A dessert platter with various sweets",
-          "caption": "A sweet ending to a perfect meal"
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Good company and great coffee"
         },
         {
           "src": "/assets/hero.jpg",
-          "alt": "A gourmet burger with fries",
-          "caption": "A classic favorite with a twist"
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Good company and great coffee"
+        },
+        {
+          "src": "/assets/hero.jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Good company and great coffee"
         }
       ]
     }

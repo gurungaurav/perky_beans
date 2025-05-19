@@ -332,7 +332,10 @@ export default function ContactPage() {
       <FooterSection
         title="Thank You for Visiting Us!"
         description="We appreciate your interest in Perky Beans. If you have any questions or need assistance, please don't hesitate to reach out."
-      ></FooterSection>
+      >
+        {" "}
+        <Button className=" px-8 py-6 text-base">Find Our Location</Button>
+      </FooterSection>
     </main>
   );
 }

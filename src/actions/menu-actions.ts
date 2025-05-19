@@ -24,12 +24,17 @@ export type MenuData = {
   }[];
 };
 
-export async function getMenuData(): Promise<MenuData> {
-  // Read the menu data from the JSON file
+export async function getMenuCategoryById(slug: string) {
   const filePath = path.join(process.cwd(), "docs", "menu.json");
   const fileContents = fs.readFileSync(filePath, "utf8");
   const menuData: MenuData = JSON.parse(fileContents);
-  //   console.log("Menu data loaded:", menuData);
-
-  return menuData;
+  const category = menuData.categories.find((cat) => cat.id === slug);
+  return {
+    categories: menuData.categories.map(({ id, name, icon }) => ({
+      id,
+      name,
+      icon,
+    })), // for tabs
+    category,
+  };
 }
