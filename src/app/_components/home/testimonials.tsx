@@ -69,7 +69,7 @@ const reviews = [
   },
 ];
 
-export function Testimonials() {
+export default function Testimonials() {
   const renderRating = (rating: number) => {
     const fullStars = Math.floor(rating);
     const hasHalfStar = rating % 1 >= 0.5;

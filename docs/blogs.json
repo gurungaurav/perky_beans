@@ -1,16 +1,114 @@
 [
   {
-    "id": 1,
-    "title": "Blog Post 1",
-    "description": "This is the first blog post.",
-    "image": "https://via.placeholder.com/150",
-    "date": "2023-10-01"
+    "id": "1",
+    "title": "The Secret Behind Our Signature Espresso",
+    "content": "<p>Our espresso is the heart of every coffee we serve. Discover how we source, roast, and brew the perfect shot every time, and why our baristas are so passionate about every cup.</p><h2>Our Beans</h2><p>We use only organic, fair-trade beans sourced from small farms in Nepal and Colombia. Each batch is roasted in-house for maximum freshness.</p><h2>The Technique</h2><p>Our baristas undergo rigorous training to master the art of espresso extraction, ensuring a rich crema and balanced flavor profile in every cup.</p>",
+    "author": "Alex Barista",
+    "pageTitle": "The Secret Behind Our Signature Espresso | PerkyBeans",
+    "pageDescription": "Learn what makes our espresso unique, from bean selection to brewing technique.",
+    "blogDescription": "A deep dive into the process and passion behind our café's signature espresso.",
+    "metaTitle": "Signature Espresso Secrets",
+    "metaDescription": "Discover the secrets behind PerkyBeans' signature espresso, from bean to cup.",
+    "blogCategory": "Coffee Craft",
+    "readTime": "5 min",
+    "blogTags": ["espresso", "coffee", "brewing", "barista"],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "The Secret Behind Our Signature Espresso",
+      "author": {
+        "@type": "Person",
+        "name": "Alex Barista"
+      },
+      "description": "A deep dive into the process and passion behind our café's signature espresso."
+    },
+    "metaKeywords": "espresso, coffee, beans, barista, brewing",
+    "slug": "signature-espresso-secret",
+    "blogImageURL": "/assets/hero.jpg",
+    "createdAt": "2025-05-01"
   },
   {
-    "id": 2,
-    "title": "Blog Post 2",
-    "description": "This is the second blog post.",
-    "image": "https://via.placeholder.com/150",
-    "date": "2023-10-02"
+    "id": "2",
+    "title": "How We Bake the Perfect Croissant Every Morning",
+    "content": "<p>Our croissants are a customer favorite, baked fresh every morning. Find out how our pastry chef achieves that perfect flaky texture and buttery flavor.</p><h2>Ingredients Matter</h2><p>We use European butter and locally milled flour for the best results. Each croissant is hand-rolled and proofed overnight.</p><h2>Fresh Out of the Oven</h2><p>Timing is everything. We bake in small batches to ensure every croissant is warm and fresh for our morning guests.</p>",
+    "author": "Marie Pâtissière",
+    "pageTitle": "How We Bake the Perfect Croissant | PerkyBeans",
+    "pageDescription": "Discover the secrets to our bakery's beloved croissants.",
+    "blogDescription": "A behind-the-scenes look at the art and science of croissant baking at PerkyBeans.",
+    "metaTitle": "Perfect Croissant Baking",
+    "metaDescription": "Learn how PerkyBeans bakes the perfect croissant every morning.",
+    "blogCategory": "Bakery",
+    "readTime": "4 min",
+    "blogTags": ["croissant", "bakery", "pastry", "baking"],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "How We Bake the Perfect Croissant Every Morning",
+      "author": {
+        "@type": "Person",
+        "name": "Marie Pâtissière"
+      },
+      "description": "A behind-the-scenes look at the art and science of croissant baking at PerkyBeans."
+    },
+    "metaKeywords": "croissant, bakery, pastry, baking, breakfast",
+    "slug": "perfect-croissant-baking",
+    "blogImageURL": "/assets/1.jpg",
+    "createdAt": "2025-04-20"
+  },
+  {
+    "id": "3",
+    "title": "Sustainable Practices: How PerkyBeans Cares for the Planet",
+    "content": "<p>At PerkyBeans, sustainability is at the core of everything we do. From compostable cups to direct trade coffee, learn how we minimize our environmental impact.</p><h2>Eco-Friendly Packaging</h2><p>All our takeaway cups and utensils are 100% compostable. We encourage customers to bring their own reusable cups for a discount.</p><h2>Supporting Local Farmers</h2><p>We work directly with local coffee growers, ensuring fair prices and sustainable farming practices.</p>",
+    "author": "Priya Sharma",
+    "pageTitle": "Sustainable Practices at PerkyBeans",
+    "pageDescription": "Explore our commitment to sustainability and the environment.",
+    "blogDescription": "How PerkyBeans implements eco-friendly practices in every aspect of our café.",
+    "metaTitle": "Sustainability at PerkyBeans",
+    "metaDescription": "Discover PerkyBeans' sustainable practices and commitment to the environment.",
+    "blogCategory": "Sustainability",
+    "readTime": "6 min",
+    "blogTags": ["sustainability", "eco-friendly", "local", "environment"],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Sustainable Practices: How PerkyBeans Cares for the Planet",
+      "author": {
+        "@type": "Person",
+        "name": "Priya Sharma"
+      },
+      "description": "How PerkyBeans implements eco-friendly practices in every aspect of our café."
+    },
+    "metaKeywords": "sustainability, eco-friendly, compostable, local farmers, environment",
+    "slug": "sustainable-practices",
+    "blogImageURL": "/assets/1.jpg",
+    "createdAt": "2025-03-30"
+  },
+  {
+    "id": "4",
+    "title": "Meet the Team: The Faces Behind Your Favorite Brews",
+    "content": "<p>Our team is the heart of PerkyBeans. Get to know the passionate baristas, bakers, and staff who make your café experience special.</p><h2>Baristas</h2><p>From latte art champions to coffee educators, our baristas are always happy to share their knowledge and craft the perfect cup for you.</p><h2>Kitchen Crew</h2><p>Our kitchen team starts before dawn, preparing fresh pastries and sandwiches daily.</p><h2>Front of House</h2><p>Friendly smiles and warm welcomes await you at the counter. Our staff is here to make you feel at home.</p>",
+    "author": "Sofia Lee",
+    "pageTitle": "Meet the Team at PerkyBeans",
+    "pageDescription": "Get to know the people who make PerkyBeans your favorite café.",
+    "blogDescription": "An introduction to the dedicated team members at PerkyBeans café.",
+    "metaTitle": "Meet the PerkyBeans Team",
+    "metaDescription": "Meet the passionate team behind PerkyBeans café.",
+    "blogCategory": "Our Team",
+    "readTime": "3 min",
+    "blogTags": ["team", "barista", "staff", "kitchen", "cafe"],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Meet the Team: The Faces Behind Your Favorite Brews",
+      "author": {
+        "@type": "Person",
+        "name": "Sofia Lee"
+      },
+      "description": "An introduction to the dedicated team members at PerkyBeans café."
+    },
+    "metaKeywords": "team, barista, staff, kitchen, cafe",
+    "slug": "meet-the-team",
+    "blogImageURL": "/assets/hero.jpg",
+    "createdAt": "2025-03-15"
   }
 ]

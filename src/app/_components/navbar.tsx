@@ -23,7 +23,7 @@ export default function Navbar() {
 
   const primaryLinks = [
     { href: "/", label: "Home" },
-    { href: "/menu", label: "Menu" },
+    { href: "/menu/coffee", label: "Menu" },
     { href: "/about-us", label: "About " },
   ];
 

@@ -7,6 +7,7 @@ import { BlurFade } from "@/components/magicui/blur-fade";
 import FooterSection from "@/components/footerSection";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 
 export default async function GalleryPage() {
   const { gallery } = await getGalleryData();
@@ -22,38 +23,10 @@ export default async function GalleryPage() {
 
       {/* Gallery Section */}
       <section className="py-16 ">
-        <div className="container mx-auto px-4">
-          <Tabs
-            defaultValue={gallery[0].id}
-            className="w-full max-w-7xl mx-auto"
-          >
-            <div className="flex items-center justify-center">
-              <TabsList className="grid  grid-cols-2 mb-6 border gap-2 ">
-                {gallery.map((item) => (
-                  <TabsTrigger key={item.id} value={item.id}>
-                    {item.title}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </div>
-
-            {gallery.map((item) => (
-              <TabsContent key={item.id} value={item.id} className="space-y-8">
-                <div className="grid gap-6">
-                  <p className="text-base text-gray-700 max-w-2xl">
-                    {item.description}
-                  </p>
-                </div>
-                <BlurFadeGallery gallery={item.images} />
-
-                {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {item.images.map((image, index) => (
-                    <GalleryImage key={index} image={image} />
-                  ))}
-                </div> */}
-              </TabsContent>
-            ))}
-          </Tabs>
+        <div className="container mx-auto px-4 max-w-7xl ">
+          {gallery.map((item) => (
+            <BlurFadeGallery key={item.id} gallery={item.images} />
+          ))}
         </div>
       </section>
       <FooterSection
@@ -62,11 +35,13 @@ export default async function GalleryPage() {
       >
         <Button className=" px-8 py-6 text-base">
           <Link
-            href="https://www.instagram.com/perkybeanspokhara/"
+            href="https://www.instagram.com/perkybeanscafe/"
             target="_blank"
             rel="noopener noreferrer"
+            className="flex items-center gap-2"
           >
-            View More On Instagram
+            View More On
+            <Instagram className="h-6 w-6 " />
           </Link>
         </Button>
       </FooterSection>

@@ -26,9 +26,9 @@ export default function HeroLayout({
         {/* Animated Title */}
         <motion.h1
           className="text-4xl md:text-6xl  font-bold text-white mb-4"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }} // Reduced from 1s
         >
           {title}
         </motion.h1>
@@ -36,9 +36,9 @@ export default function HeroLayout({
         {/* Animated Description */}
         <motion.p
           className="text-xl text-white/90 max-w-xl"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }} // Reduced from 1s
         >
           {description}
         </motion.p>
