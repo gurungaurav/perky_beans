@@ -1,17 +1,16 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import bill from "../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
+import bill from "../../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
 import Link from "next/link";
-import QuickInfo from "./_components/home/quick-info";
-
-import post1 from "../../public/assets/1.jpg";
-import post2 from "../../public/assets/2.jpg";
-import post3 from "../../public/assets/sasa.jpg";
-import post4 from "../../public/assets/ssss.jpg";
-import HeroSection from "./_components/home/hero";
-import { FeaturedMenu } from "./_components/home/featured-menu";
-import Testimonials from "./_components/home/testimonials";
+import post1 from "../../../public/assets/1.jpg";
+import post2 from "../../../public/assets/2.jpg";
+import post3 from "../../../public/assets/sasa.jpg";
+import post4 from "../../../public/assets/ssss.jpg";
 import FooterSection from "@/components/footerSection";
+import HeroSection from "../_components/home/hero";
+import QuickInfo from "../_components/home/quick-info";
+import Testimonials from "../_components/home/testimonials";
+import { FeaturedMenu } from "../_components/home/featured-menu";
 
 const instagramPosts = [
   {
@@ -127,20 +126,16 @@ function AboutSection() {
           </div>
           <div className="space-y-6">
             <h2 className="hidden lg:block text-3xl md:text-5xl  font-bold text-sage-900 ">
-              Our Story
+              Perks You Up
             </h2>
             <p className="text-lg text-gray-700 mb-6">
-              Perky Beans was born from a passion for exceptional coffee and a
-              desire to create a warm, welcoming space for our community. Since
-              2015, we&apos;ve been serving specialty coffee and homemade treats
-              made with love and the finest ingredients.
+              Grown and harvested in the hills of mid western region of Nepal,
+              our organic coffee beans have a distinct Nepali flavor. Of an
+              Arabica family, roasted to medium, our beans have good body, low
+              acidity, mellow sweetness and a well balanced strong flavor. Enjoy
+              our Nepali coffee beans.
             </p>
-            <p className="text-lg text-gray-700 ">
-              Our rustic-chic café offers a cozy retreat from the hustle and
-              bustle of everyday life. Whether you&apos;re catching up with
-              friends, working remotely, or simply enjoying a moment of
-              solitude, we&apos;re here to make your experience memorable.
-            </p>
+
             <div className="flex justify-center lg:justify-start pt-6 lg:mt-0">
               <Button size={"lg"} className="px-8 py-6 text-base">
                 <Link href="/about-us">Learn More</Link>

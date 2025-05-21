@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { DialogTitle } from "@radix-ui/react-dialog";
+import perkyBeansLogo from "../../../public/assets/PERKY_BEANS_LOGO.png";
+import Image from "next/image";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,10 +45,17 @@ export default function Navbar() {
         <div className="hidden md:flex">
           <NavLinks links={primaryLinks} />
         </div>
-        <div className="flex items-center gap-2">
-          <Coffee className="h-6 w-6 text-green-700" />
-          <span className="text-xl font-bold">PerkyBeans</span>
-        </div>
+        <Link href={"/"}>
+          <Image
+            src={perkyBeansLogo}
+            alt="Perky Beans Logo"
+            width={100}
+            height={100}
+            className="rounded-full w-16 h-16 md:w-22 md:h-22 object-cover"
+          />
+          {/* <Coffee className="h-6 w-6 text-green-700" />
+          <span className="text-xl font-bold">PerkyBeans</span> */}
+        </Link>
         <div className="hidden md:flex">
           <NavLinks links={secondaryLinks} />
         </div>
@@ -67,10 +76,17 @@ export default function Navbar() {
                   className="flex items-center gap-2"
                   onClick={() => setIsOpen(false)}
                 >
-                  <div className="bg-green-100 p-1 rounded-full">
+                  <Image
+                    src={perkyBeansLogo}
+                    alt="Perky Beans Logo"
+                    width={40}
+                    height={40}
+                    className="rounded-full"
+                  />
+                  {/* <div className="bg-green-100 p-1 rounded-full">
                     <Coffee className="h-6 w-6 text-green-700" />
                   </div>
-                  <span className=" text-xl font-bold">Perky Beans</span>
+                  <span className=" text-xl font-bold">Perky Beans</span> */}
                 </Link>
                 {/* <Button
                   variant="ghost"
@@ -141,12 +157,12 @@ function NavLinks({ links }: NavLinksProps) {
   const pathname = usePathname(); // Get the current route
 
   return (
-    <nav className="flex items-center gap-6 relative">
+    <nav className="flex items-center gap-10 relative">
       {links.map((link, index) => (
         <Link
           key={index}
           href={link.href}
-          className={`font-medium transition-colors relative group ${
+          className={`font-medium transition-colors relative group text-lg ${
             pathname === link.href ? "text-green-700" : "hover:text-green-700"
           }`}
         >

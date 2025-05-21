@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Footer } from "./_components/footer";
-import Navbar from "@/app/_components/navbar";
 import NextTopLoader from "nextjs-toploader";
 
 const geistSans = Geist({
@@ -32,9 +30,7 @@ export default function RootLayout({
       >
         <NextTopLoader color="#0f766e" showSpinner={false} />
 
-        <Navbar />
         {children}
-        <Footer />
       </body>
     </html>
   );

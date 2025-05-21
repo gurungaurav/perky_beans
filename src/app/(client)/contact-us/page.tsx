@@ -1,8 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import HeroLayout from "@/layouts/heroLayout";
-import { Clock, MapPin, Phone, Mail, ArrowRight, Coffee } from "lucide-react";
+import { Clock, MapPin, Phone, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";

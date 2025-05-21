@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import HeroLayout from "@/layouts/heroLayout";
-import heroPic from "../../../public/assets/a.jpg";
+import heroPic from "../../../../public/assets/a.jpg";
 import { getGalleryData } from "@/actions/gallery-actions";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import FooterSection from "@/components/footerSection";
