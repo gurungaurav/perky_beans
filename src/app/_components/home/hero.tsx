@@ -19,7 +19,7 @@ export default function HeroSection() {
         sizes="100vw"
       />
       <section className="relative"></section>
-      <div className="relative z-20 container mx-auto px-4 h-full flex flex-col justify-center items-start">
+      <div className="relative z-20 container mx-auto px-4 h-full flex flex-col mt-48 items-start">
         <div className="max-w-2xl">
           {/* Animated Tagline */}
           <motion.span
@@ -38,18 +38,17 @@ export default function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }} // Reduced from 1s
           >
-            Where Coffee <span className="text-sage-300">Meets</span> Community
+            Where Coffee <span className="text-green-700">Meets</span> Community
           </motion.h1>
 
           {/* Animated Description */}
           <motion.p
-            className="text-lg md:text-2xl text-white/90 max-w-xl mb-10 leading-relaxed"
+            className="text-base md:text-2xl text-white/90 max-w-xl mb-10 leading-relaxed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }} // Reduced from 1s
           >
-            A cozy retreat serving specialty coffee and homemade treats in the
-            heart of the city.
+            A cozy retreat serving specialty coffee and healthy meals.
           </motion.p>
 
           {/* Animated Buttons */}

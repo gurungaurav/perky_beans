@@ -1,4 +1,3 @@
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Coffee,
   Utensils,
@@ -11,11 +10,10 @@ import {
 } from "lucide-react";
 import { getMenuCategoryById } from "@/actions/menu-actions";
 import HeroLayout from "@/layouts/heroLayout";
-import heroPic from "../../../../public/assets/1.jpg";
+import heroPic from "../../../../../public/assets/1.jpg";
 import Image from "next/image";
 import FooterSection from "@/components/footerSection";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 
 const getIconComponent = (iconName: string) => {
@@ -42,20 +40,6 @@ export default async function MenuPage({
       await params
     ).slug
   );
-
-  // If category not found, you can show a not-found UI or redirect
-  // if (!category) {
-  //   return (
-  //     <div className="min-h-screen flex items-center justify-center">
-  //       <div className="text-center">
-  //         <h2 className="text-2xl font-bold mb-4">Menu Category Not Found</h2>
-  //         <Link href="/menu/coffee" className="text-green-700 underline">
-  //           Go to Coffee Menu
-  //         </Link>
-  //       </div>
-  //     </div>
-  //   );
-  // }
 
   return (
     <main className="flex flex-col min-h-screen ">

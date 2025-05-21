@@ -4,7 +4,7 @@ import { Calendar, ChevronRight, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import HeroLayout from "@/layouts/heroLayout";
-import heroPic from "../../../public/assets/a.jpg";
+import heroPic from "../../../../public/assets/a.jpg";
 import FooterSection from "@/components/footerSection";
 import { getBlogPosts } from "@/actions/blog-actions";
 import { Separator } from "@/components/ui/separator";
