@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Ban, ArrowLeft, Home } from "lucide-react";
+import { Ban, Home } from "lucide-react";
 
 export default function NotFound() {
   return (
