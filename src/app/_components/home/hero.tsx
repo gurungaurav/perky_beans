@@ -58,20 +58,20 @@ export default function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }} // Reduced from 1s
           >
-            <Button
-              asChild
-              size="lg"
-              className="text-white px-8 py-6 text-base"
-            >
-              <Link href="/menu">Explore Our Menu</Link>
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="text-white border-white hover:bg-white/10 px-8 py-6 text-base"
-            >
-              <Link href="/contact">Find Us</Link>
-            </Button>
+            <Link href="/menu">
+              <Button size="lg" className="text-white px-8 py-6 text-base">
+                Explore Our Menu
+              </Button>
+            </Link>
+            <Link href="/contact-us">
+              <Button
+                variant="outline"
+                size="lg"
+                className="text-white border-white hover:bg-white/10 px-8 py-6 text-base"
+              >
+                Find Us
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </div>

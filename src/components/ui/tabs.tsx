@@ -42,7 +42,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "cursor-pointer hover:bg-green-700/10 data-[state=active]:bg-green-700 text-black data-[state=active]:text-white inline-flex items-center justify-center px-2 py-1 rounded-md",
+        "cursor-pointer hover:bg-green-700/10 data-[state=active]:bg-green-800 text-black data-[state=active]:text-white inline-flex items-center justify-center px-2 py-1 rounded-md",
         className
       )}
       {...props}

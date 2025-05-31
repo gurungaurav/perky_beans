@@ -6,64 +6,94 @@
       "description": "A cozy cafe with a warm atmosphere.",
       "images": [
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Breakfastset.jpg",
           "alt": "Cafe interior with wooden furniture",
-          "caption": "A cozy corner with a view"
+          "caption": "Breakfast set with eggs, toast, and coffee"
         },
         {
-          "src": "/assets/1.jpg",
+          "src": "/assets/Burger.jpg",
           "alt": "Barista preparing coffee",
-          "caption": "Crafting the perfect brew"
+          "caption": "Juicy burger with fries"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Pancake Breakfast.jpg",
           "alt": "Customers enjoying their drinks",
-          "caption": "A lively atmosphere"
+          "caption": "Pancake breakfast with fruits"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Grilled Croissant.jpg",
           "alt": "Cafe with outdoor seating",
-          "caption": "Enjoying the sun with a cup of coffee"
+          "caption": "Grilled croissant sandwich"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Fruit Salad.jpg",
           "alt": "A selection of pastries on display",
-          "caption": "Freshly baked delights"
+          "caption": "Fresh fruit salad bowl"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Fresh fruit juice.jpg",
           "alt": "A barista pouring latte art",
-          "caption": "Creating a masterpiece in a cup"
+          "caption": "Freshly squeezed fruit juice"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Breakfst set.jpg",
           "alt": "A cozy reading nook in the cafe",
-          "caption": "A perfect spot to unwind"
+          "caption": "Classic Nepali breakfast set"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Chapati wrap.jpg",
           "alt": "A group of friends enjoying coffee",
-          "caption": "Good company and great coffee"
+          "caption": "Chapati wrap with salad"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Early Bird.jpg",
           "alt": "A group of friends enjoying coffee",
-          "caption": "Good company and great coffee"
+          "caption": "Early Bird breakfast platter"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Pancake with seasonal fruits cocktail.jpg",
           "alt": "A group of friends enjoying coffee",
-          "caption": "Good company and great coffee"
+          "caption": "Pancake with seasonal fruits cocktail"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Lemonade.jpg",
           "alt": "A group of friends enjoying coffee",
-          "caption": "Good company and great coffee"
+          "caption": "Refreshing homemade lemonade"
         },
         {
-          "src": "/assets/hero.jpg",
+          "src": "/assets/Sandwich.jpg",
           "alt": "A group of friends enjoying coffee",
-          "caption": "Good company and great coffee"
+          "caption": "Toasted sandwich with greens"
+        },
+        {
+          "src": "/assets/puri-tarkari.jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Traditional puri tarkari"
+        },
+        {
+          "src": "/assets/Pancake.jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Fluffy pancakes with syrup"
+        },
+        {
+          "src": "/assets/Milkshakes.jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Assorted milkshakes"
+        },
+        {
+          "src": "/assets/Pancake (2).jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Pancakes topped with fruits"
+        },
+        {
+          "src": "/assets/Hungry Farmer.jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Hungry Farmer's breakfast"
+        },
+        {
+          "src": "/assets/Breakfastset.jpg",
+          "alt": "A group of friends enjoying coffee",
+          "caption": "Hearty breakfast set"
         }
       ]
     }

@@ -1,5 +1,5 @@
 "use client";
-import { Coffee, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,8 +14,10 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const heroSectionHeight =
-        document.querySelector("section.relative")?.offsetHeight || 0;
+      const heroSection = document.querySelector(
+        "section.relative"
+      ) as HTMLElement | null;
+      const heroSectionHeight = heroSection?.offsetHeight || 0;
       setIsScrolled(window.scrollY > heroSectionHeight * 0.6);
     };
 
@@ -25,7 +27,7 @@ export default function Navbar() {
 
   const primaryLinks = [
     { href: "/", label: "Home" },
-    { href: "/menu/coffee", label: "Menu" },
+    { href: "/menu", label: "Menu" },
     { href: "/about-us", label: "About " },
   ];
 
@@ -37,7 +39,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed w-full top-0 z-40 transition-colors duration-500 text-white px-6 sm:px-10 md:px-20 ${
+      className={`fixed w-full top-0 z-40 transition-colors duration-500 text-white px-6 sm:px-10 md:px-20  py-2 ${
         isScrolled ? " bg-[rgba(22,22,23,0.5)]" : "bg-transparent"
       }`}
     >
@@ -51,7 +53,7 @@ export default function Navbar() {
             alt="Perky Beans Logo"
             width={100}
             height={100}
-            className="rounded-full w-16 h-16 md:w-22 md:h-22 object-cover"
+            className="rounded-full w-20 h-20 md:w-24 md:h-24 object-cover "
           />
           {/* <Coffee className="h-6 w-6 text-green-700" />
           <span className="text-xl font-bold">PerkyBeans</span> */}
@@ -70,8 +72,8 @@ export default function Navbar() {
             <DialogTitle className="sr-only">Navigation Menu</DialogTitle>
 
             <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between border-b py-4 pl-4">
-                <Link
+              <div className="flex items-center justify-between  py-4 pl-4">
+                {/* <Link
                   href="/"
                   className="flex items-center gap-2"
                   onClick={() => setIsOpen(false)}
@@ -79,15 +81,15 @@ export default function Navbar() {
                   <Image
                     src={perkyBeansLogo}
                     alt="Perky Beans Logo"
-                    width={40}
-                    height={40}
+                    width={50}
+                    height={50}
                     className="rounded-full"
                   />
-                  {/* <div className="bg-green-100 p-1 rounded-full">
+                  <div className="bg-green-100 p-1 rounded-full">
                     <Coffee className="h-6 w-6 text-green-700" />
                   </div>
-                  <span className=" text-xl font-bold">Perky Beans</span> */}
-                </Link>
+                  <span className=" text-xl font-bold">Perky Beans</span>
+                </Link> */}
                 {/* <Button
                   variant="ghost"
                   size="icon"

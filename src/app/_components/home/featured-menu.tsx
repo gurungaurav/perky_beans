@@ -2,9 +2,9 @@ import { Coffee, CupSoda, Salad, Utensils } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import post1 from "../../../../public/assets/1.jpg";
-import post2 from "../../../../public/assets/2.jpg";
-import post3 from "../../../../public/assets/sasa.jpg";
-import post4 from "../../../../public/assets/ssss.jpg";
+import post2 from "../../../../public/assets/Fresh fruit juice.jpg";
+import post3 from "../../../../public/assets/Fruit Salad.jpg";
+import post4 from "../../../../public/assets/Breakfastset.jpg";
 import Image from "next/image";
 
 // Menu category type
@@ -61,7 +61,7 @@ export function FeaturedMenu() {
   return (
     <section className="py-16 bg-white relative overflow-hidden">
       {/* Decorative elements */}
-      <div
+      {/* <div
         className="absolute top-0 left-0 w-full h-20 bg-green-50"
         style={{
           clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 0)",
@@ -72,7 +72,7 @@ export function FeaturedMenu() {
         style={{
           clipPath: "polygon(100% 100%, 0 100%, 100% 0)",
         }}
-      ></div>
+      ></div> */}
 
       <div className="container mx-auto px-4 relative z-10 space-y-12 md:space-y-16">
         <div className="max-w-xl mx-auto text-center">
@@ -118,12 +118,10 @@ export function FeaturedMenu() {
           ))}
         </div>
 
-        <div className="text-center">
-          <Button className="px-8 py-6 text-base">
-            <Link href="/menu/coffee" className="flex items-center">
-              View Full Menu
-            </Link>
-          </Button>
+        <div className="text-center flex justify-center">
+          <Link href="/menu" className="flex items-center">
+            <Button className="px-8 py-6 text-base">View Full Menu</Button>
+          </Link>
         </div>
       </div>
     </section>

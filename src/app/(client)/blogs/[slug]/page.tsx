@@ -1,22 +1,62 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Calendar,
-  Clock,
-  Share2,
-  MessageCircle,
-  Heart,
-  Bookmark,
-  ArrowLeft,
-  Coffee,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-// import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Calendar, Clock, ArrowLeft, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { getBlogPostBySlug, getRelatedBlogs } from "@/actions/blog-actions";
+import { getBlogPostBySlug } from "@/actions/blog-actions";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/footerSection";
+import NewsLetter from "@/app/_components/news-letter";
+import ShareBlogs from "@/app/_components/blogs/share-blogs";
+
+// Generate dynamic metadata for each blog post
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const post = await getBlogPostBySlug((await params).slug);
+
+  if (!post) {
+    return {
+      title: "Blog Post Not Found | Perky Beans Cafe Pokhara",
+      description:
+        "The blog post you are looking for could not be found. Browse our other coffee articles and stories from Pokhara.",
+    };
+  }
+
+  return {
+    title: `${post.title} | Perky Beans Coffee Blog`,
+    description: post.blogDescription,
+    keywords: [
+      ...post.blogTags,
+      "coffee blog Nepal",
+      "Perky Beans Pokhara",
+      post.blogCategory,
+    ],
+    openGraph: {
+      title: post.title,
+      description: post.blogDescription,
+      type: "article",
+      url: `https://www.perkybeanscafe.com/blogs/${post.slug}`,
+      images: [
+        {
+          url: post.blogImageURL || "/placeholder.svg",
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+      publishedTime: post.createdAt,
+      tags: post.blogTags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.blogDescription,
+      images: [post.blogImageURL || "/placeholder.svg"],
+    },
+  };
+}
 
 export default async function BlogPostPage({
   params,
@@ -29,10 +69,82 @@ export default async function BlogPostPage({
     return notFound();
   }
 
-  const relatedBlogs = await getRelatedBlogs(post.slug);
+  // Format date for schema
+  const formattedDate = new Date(post.createdAt ?? "").toISOString();
 
   return (
     <main className="min-h-screen bg-white">
+      {/* Schema.org ArticleLD+JSON */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": `https://www.perkybeanscafe.com/blogs/${post.slug}`,
+            },
+            headline: post.title,
+            description: post.blogDescription,
+            image: post.blogImageURL || "/placeholder.svg",
+            author: {
+              "@type": "Person",
+              name: post.author || "Perky Beans Team",
+            },
+            publisher: {
+              "@type": "Organization",
+              name: "Perky Beans Cafe",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://www.perkybeanscafe.com/logo.png",
+              },
+            },
+            datePublished: formattedDate,
+            dateModified: formattedDate,
+            keywords: post.blogTags.join(", "),
+            articleSection: post.blogCategory,
+            inLanguage: "en-US",
+            isAccessibleForFree: "True",
+            speakable: {
+              "@type": "SpeakableSpecification",
+              cssSelector: ["h1", ".article-content"],
+            },
+          }),
+        }}
+      />
+
+      {/* BreadcrumbList Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://www.perkybeanscafe.com",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Blog",
+                item: "https://www.perkybeanscafe.com/blogs",
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: post.title,
+                item: `https://www.perkybeanscafe.com/blogs/${post.slug}`,
+              },
+            ],
+          }),
+        }}
+      />
+
       {/* Hero Section */}
       <section className="relative w-full h-[50vh] min-h-[400px]">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10"></div>
@@ -49,6 +161,7 @@ export default async function BlogPostPage({
             <Link
               href="/blogs"
               className="inline-flex items-center text-white/90 hover:text-white mb-4 transition-colors"
+              aria-label="Return to all blog posts"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to all articles
@@ -62,16 +175,9 @@ export default async function BlogPostPage({
               {post.title}
             </h1>
             <div className="flex flex-wrap items-center gap-4 text-white/90 text-sm">
-              {/* <div className="flex items-center gap-2">
-                <Avatar className="h-8 w-8 border-2 border-white/20">
-                  <AvatarImage src={post.author.image || "/placeholder.svg"} alt={post.author.name} />
-                  <AvatarFallback className="bg-green-700 text-white">{post.author.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <span>{post.author.name}</span>
-              </div> */}
               <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
-                <span>{post.createdAt}</span>
+                <time dateTime={formattedDate}>{post.createdAt}</time>
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="h-4 w-4" />
@@ -82,37 +188,55 @@ export default async function BlogPostPage({
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="container mx-auto px-4 py-12 md:py-16 max-w-7xl">
+        <div className="gap-8">
           {/* Main Content */}
-          <article className="lg:col-span-9 bg-white rounded-xl shadow-sm p-6 md:p-10 border border-gray-200 h-fit">
+          <article className=" bg-white rounded-xl shadow-sm p-6 md:p-10 border border-gray-200 h-fit">
             {/* Mobile sharing options */}
-            <div className="flex  items-center justify-between mb-6 pb-6 border-b border-gray-200">
-              <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
-                  <Heart className="h-4 w-4 text-gray-600" />
+            <div className="flex items-center justify-between mb-6 pb-6 border-b border-gray-200">
+              <nav className=" " aria-label="Breadcrumb">
+                <div className="container mx-auto ">
+                  <ol className="flex items-center flex-wrap text-sm text-gray-600">
+                    <li className="flex items-center">
+                      <Link
+                        href="/"
+                        className="hover:text-green-700 transition-colors"
+                      >
+                        Home
+                      </Link>
+                      <span className="mx-2">
+                        <ChevronRight className="h-4 w-4 text-gray-400" />
+                      </span>
+                    </li>
+                    <li className="flex items-center">
+                      <Link
+                        href="/blogs"
+                        className="hover:text-green-700 transition-colors"
+                      >
+                        Blog
+                      </Link>
+                      <span className="mx-2">
+                        <ChevronRight className="h-4 w-4 text-gray-400" />
+                      </span>
+                    </li>
+                    <li className="text-gray-800 font-medium truncate max-w-[200px] sm:max-w-xs md:max-w-sm">
+                      {post.title}
+                    </li>
+                  </ol>
                 </div>
-                <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
-                  <Bookmark className="h-4 w-4 text-gray-600" />
-                </div>
-                <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
-                  <MessageCircle className="h-4 w-4 text-gray-600" />
-                </div>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-gray-700 border-gray-200"
-              >
-                <Share2 className="h-4 w-4 mr-2" /> Share
-              </Button>
+              </nav>
+              <ShareBlogs post={post} />
             </div>
 
             {/* Article content */}
-            <div className="prose prose-green max-w-none">
+            <div className="prose prose-green max-w-none article-content">
               <div
                 dangerouslySetInnerHTML={{
                   __html: post.content
+                    .replace(
+                      /<h1>/g,
+                      '<h1 class="text-3xl font-bold text-gray-900 mt-8 mb-4">'
+                    )
                     .replace(
                       /<h2>/g,
                       '<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">'
@@ -136,131 +260,23 @@ export default async function BlogPostPage({
                     .replace(
                       /<blockquote>/g,
                       '<blockquote class="border-l-4 border-green-500 pl-4 py-2 my-6 text-lg italic text-gray-700 bg-gray-50 rounded-r-lg">'
+                    ) // Style first <img> if present
+                    .replace(
+                      /<img([^>]*)src="([^"]+)"([^>]*)>/i,
+                      '<img$1src="$2"$3 class="w-full my-6 rounded-lg max-h-80 object-contain" />'
                     ),
                 }}
               />
             </div>
-
-            {/* Tags */}
-            <div className="mt-8 pt-6 border-t border-gray-200">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-gray-700 font-medium">Tags:</span>
-                {post.blogTags.map((tag, index) => (
-                  <Badge
-                    key={index}
-                    variant="outline"
-                    className="bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
-                  >
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </div>
           </article>
-
-          {/* Sidebar - Related Posts */}
-          <div className="lg:col-span-3 space-y-8">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="h-6 w-1.5 bg-green-600 rounded-full"></div>
-                <h3 className="text-lg font-bold text-gray-900">
-                  Related Articles
-                </h3>
-              </div>
-
-              <div className="">
-                {relatedBlogs.map((relatedPost) => (
-                  <div key={relatedPost.id} className="group">
-                    <div className="relative h-40 rounded-lg overflow-hidden mb-3">
-                      <Image
-                        src={relatedPost.blogImageURL || "/placeholder.svg"}
-                        alt={relatedPost.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <Badge className="mb-2 bg-gray-100 hover:bg-gray-200 text-gray-800">
-                      {relatedPost.blogCategory}
-                    </Badge>
-                    <h4 className="font-medium text-gray-900 group-hover:text-green-700 transition-colors">
-                      {relatedPost.title}
-                    </h4>
-                    <div className="flex items-center gap-2 text-gray-600 text-xs mt-2">
-                      <Calendar className="h-3 w-3" />
-                      <span>{relatedPost.createdAt}</span>
-                    </div>
-                    <Separator className="my-6" />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tags cloud */}
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="h-6 w-1.5 bg-green-600 rounded-full"></div>
-                <h3 className="text-lg font-bold text-gray-900">
-                  Popular Tags
-                </h3>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Coffee Brewing",
-                  "Pour-Over",
-                  "Espresso",
-                  "Latte Art",
-                  "Coffee Beans",
-                  "Cafe Culture",
-                  "Barista Tips",
-                  "Coffee Recipes",
-                  "Equipment",
-                  "Coffee History",
-                  "Specialty Coffee",
-                  "Brewing Guides",
-                ].map((tag, index) => (
-                  <Badge
-                    key={index}
-                    variant="outline"
-                    className="bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
-                  >
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-
-            {/* Visit cafe CTA */}
-            <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 text-center">
-              <Coffee className="h-8 w-8 text-green-700 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-gray-900 mb-2">
-                Visit PerkyBeans
-              </h3>
-              <p className="text-gray-700 text-sm mb-4">
-                Come experience our coffee in person! Try our pour-over bar and
-                chat with our expert baristas.
-              </p>
-              <Button className="bg-green-600 hover:bg-green-700 text-white">
-                Find Our Location
-              </Button>
-            </div>
-          </div>
         </div>
       </div>
       <FooterSection
-        title="Stay Updated with PerkyBeans"
-        description=" Join our community and be the first to know about new blog posts,
-                            upcoming events, and special promotions."
+        title="Stay Updated with Perky Beans Coffee News"
+        description="Join our community and be the first to know about new blog posts,
+                     upcoming events, and special promotions at our Pokhara Lakeside cafe."
       >
-        <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-          <input
-            type="email"
-            placeholder="Your email address"
-            className="px-4 py-3 rounded-md flex-1 text-black bg-white"
-            required
-          />
-          <Button className=" px-8 py-6 text-base">Subscribe</Button>
-        </form>
+        <NewsLetter />
       </FooterSection>
     </main>
   );

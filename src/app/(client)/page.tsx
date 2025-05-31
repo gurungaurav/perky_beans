@@ -1,16 +1,40 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import bill from "../../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
+import bill from "../../../public/assets/Coffee.jpg";
 import Link from "next/link";
-import post1 from "../../../public/assets/1.jpg";
-import post2 from "../../../public/assets/2.jpg";
-import post3 from "../../../public/assets/sasa.jpg";
-import post4 from "../../../public/assets/ssss.jpg";
-import FooterSection from "@/components/footerSection";
+import post1 from "../../../public/assets/Breakfast Set.jpg";
+import post2 from "../../../public/assets/Brown bread and eggs.jpg";
+import post3 from "../../../public/assets/Burger.jpg";
+import post4 from "../../../public/assets/Chapati wrap.jpg";
 import HeroSection from "../_components/home/hero";
-import QuickInfo from "../_components/home/quick-info";
 import Testimonials from "../_components/home/testimonials";
 import { FeaturedMenu } from "../_components/home/featured-menu";
+import NewsLetter from "../_components/news-letter";
+import FooterSection from "@/components/footerSection";
+
+export const metadata = {
+  title:
+    "Perky Beans Cafe | Best Coffee in Pokhara Lakeside with Annapurna Views",
+  description:
+    "Specialty coffee, homemade pastries & stunning Fewa Lake views at Perky Beans - Pokhara's coziest coffee shop near Hallan Chowk. Open daily 7AM-8PM with authentic Nepali organic coffee and mountain vistas.",
+  keywords: [
+    "Perky Beans Pokhara",
+    "best coffee Lakeside Pokhara",
+    "Pokhara cafe with mountain view",
+    "coffee shop Hallan Chowk",
+    "Fewa Lake cafe",
+    "where to drink coffee Pokhara",
+    "breakfast spot Lakeside",
+    "Annapurna view coffee shop",
+    "organic Nepali coffee",
+    "tourist cafe Pokhara",
+    "Center Point Lakeside cafe",
+    "coffee with mountain views Nepal",
+    "homemade pastries Pokhara",
+    "specialty coffee Gandaki",
+    "best brunch Pokhara",
+  ],
+};
 
 const instagramPosts = [
   {
@@ -36,15 +60,98 @@ const instagramPosts = [
 ];
 
 export default function Home() {
-  // const blogs = getBlogPosts();
-
   return (
     <div className="flex flex-col min-h-screen w-full ">
       {" "}
       {/* navbar section */}
       <main className=" ">
+        {/* Schema markup for local business */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "CafeOrCoffeeShop",
+              name: "Perky Beans Cafe",
+              image: [
+                "https://www.perkybeanscafe.com/assets/1.jpg",
+                "https://www.perkybeanscafe.com/assets/2.jpg",
+                "https://www.perkybeanscafe.com/assets/logo.jpg",
+              ],
+              "@id": "https://www.perkybeanscafe.com",
+              url: "https://www.perkybeanscafe.com",
+              telephone: "+977-61-XXXXXX",
+              priceRange: "$$",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Hallan Chowk, Center Point Lakeside",
+                addressLocality: "Pokhara",
+                addressRegion: "Gandaki Province",
+                postalCode: "33700",
+                addressCountry: "NP",
+              },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: 28.2127396,
+                longitude: 83.9467529,
+              },
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                  ],
+                  opens: "07:00",
+                  closes: "20:00",
+                },
+              ],
+              servesCuisine: [
+                "Coffee",
+                "Breakfast",
+                "Pastries",
+                "Nepali Coffee",
+              ],
+              menu: "https://www.perkybeanscafe.com/menu",
+              acceptsReservations: "True",
+              hasMap:
+                "https://www.google.com/maps/place/Perky+Beans/@28.2127396,83.9467529,15z/",
+              potentialAction: {
+                "@type": "OrderAction",
+                target: {
+                  "@type": "EntryPoint",
+                  urlTemplate: "https://www.perkybeanscafe.com/contact-us",
+                  inLanguage: "en-US",
+                  actionPlatform: [
+                    "http://schema.org/DesktopWebPlatform",
+                    "http://schema.org/IOSPlatform",
+                    "http://schema.org/AndroidPlatform",
+                  ],
+                },
+                deliveryMethod: [
+                  "http://purl.org/goodrelations/v1#DeliveryModePickUp",
+                ],
+              },
+              sameAs: [
+                "https://www.instagram.com/perkybeanscafe",
+                "https://www.facebook.com/perkybeanscafe",
+                "https://www.tripadvisor.com/Restaurant_Review-g293891-d4006104-Reviews-Perky_Beans_Cafe-Pokhara_Gandaki_Zone_Western_Region.html",
+              ],
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: "4.8",
+                reviewCount: "245",
+              },
+            }),
+          }}
+        />
         <HeroSection />
-        <QuickInfo />
+        {/* <QuickInfo /> */}
         <AboutSection />
         <FeaturedMenu />
         <Testimonials />
@@ -87,21 +194,34 @@ export default function Home() {
             </div>
           </div>
         </section>
+        {/* <div id="TA_selfserveprop658" class="TA_selfserveprop">
+          <ul id="jBpCqNXV4X" class="TA_links X0sevYS0">
+            <li id="ksopg833mjwb" class="jOJZShMv4">
+              <a
+                target="_blank"
+                href="https://www.tripadvisor.com/Restaurant_Review-g293891-d4006104-Reviews-Perky_Beans_Cafe-Pokhara_Gandaki_Zone_Western_Region.html"
+              >
+                <img
+                  src="https://www.tripadvisor.com/img/cdsi/img2/branding/v2/Tripadvisor_lockup_horizontal_secondary_registered-11900-2.svg"
+                  alt="TripAdvisor"
+                />
+              </a>
+            </li>
+          </ul>
+        </div>
+        <script
+          async
+          src="https://www.jscache.com/wejs?wtype=selfserveprop&amp;uniq=658&amp;locationId=4006104&amp;lang=en_US&amp;rating=true&amp;nreviews=4&amp;writereviewlink=true&amp;popIdx=true&amp;iswide=true&amp;border=true&amp;display_version=2"
+          data-loadtrk
+          onLoad="this.loadtrk=true"
+        ></script> */}
 
         <FooterSection
           title="Stay Updated with PerkyBeans"
           description=" Join our community and be the first to know about new blog posts,
-                      upcoming events, and special promotions."
+        upcoming events, and special promotions."
         >
-          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="px-4 py-3 rounded-md flex-1 text-black bg-white"
-              required
-            />
-            <Button className=" px-8 py-6 text-base">Subscribe</Button>
-          </form>
+          <NewsLetter />
         </FooterSection>
       </main>
     </div>

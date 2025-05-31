@@ -1,12 +1,49 @@
-import Image from "next/image";
 import HeroLayout from "@/layouts/heroLayout";
-import heroPic from "../../../../public/assets/a.jpg";
+import heroPic from "../../../../public/assets/gallery1.jpg";
 import { getGalleryData } from "@/actions/gallery-actions";
-import { BlurFade } from "@/components/magicui/blur-fade";
 import FooterSection from "@/components/footerSection";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Instagram } from "lucide-react";
+import { BlurFadeGallery } from "@/app/_components/gallery";
+
+// Add metadata for better SEO
+export const metadata = {
+  title: "Photo Gallery | Perky Beans Cafe Pokhara - Coffee & Mountain Views",
+  description:
+    "Explore the vibrant atmosphere of Perky Beans Cafe in Pokhara through our gallery. See our cozy interior, delicious coffee creations, homemade pastries, and stunning Annapurna mountain views from Lakeside.",
+  keywords: [
+    "Perky Beans cafe photos",
+    "Pokhara coffee shop gallery",
+    "Lakeside cafe interior",
+    "Annapurna view cafe pictures",
+    "Nepal coffee shop gallery",
+    "Perky Beans food photos",
+    "Pokhara cafe ambiance",
+    "Fewa Lake cafe views",
+    "specialty coffee photos Nepal",
+    "Pokhara cafe events",
+    "coffee art Pokhara",
+    "mountain view cafe photos",
+    "Nepali coffee experience",
+    "cafe gallery Pokhara Lakeside",
+  ],
+  openGraph: {
+    title:
+      "Photo Gallery | Perky Beans Cafe - Visual Tour of Pokhara's Best Coffee Shop",
+    description:
+      "Discover Perky Beans Cafe in Pokhara through our photo gallery. Browse images of our mountain view coffee shop, artisan coffee, homemade food, and cozy atmosphere.",
+    images: [
+      {
+        url: "/assets/a.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Perky Beans Cafe Gallery - Coffee and views in Pokhara",
+      },
+    ],
+    type: "website",
+  },
+};
 
 export default async function GalleryPage() {
   const { gallery } = await getGalleryData();
@@ -28,6 +65,38 @@ export default async function GalleryPage() {
           ))}
         </div>
       </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ImageGallery",
+            headline: "Perky Beans Cafe Photo Gallery",
+            description:
+              "A collection of photos showcasing Perky Beans Cafe in Pokhara, Nepal - including our interior, coffee creations, food, and mountain views.",
+            about: {
+              "@type": "CafeOrCoffeeShop",
+              name: "Perky Beans Cafe",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Lakeside Road",
+                addressLocality: "Pokhara",
+                addressRegion: "Gandaki Province",
+                postalCode: "33700",
+                addressCountry: "NP",
+              },
+            },
+            image: gallery.flatMap((item) =>
+              item.images.map((img) => ({
+                "@type": "ImageObject",
+                contentUrl: img.src,
+                description: img.caption || "Perky Beans Cafe in Pokhara",
+              }))
+            ),
+          }),
+        }}
+      />
       <FooterSection
         title="Join us for a cozy experience!"
         description="Follow us on social media to stay updated with our latest events and offers."
@@ -45,54 +114,5 @@ export default async function GalleryPage() {
         </Button>
       </FooterSection>
     </main>
-  );
-}
-
-interface GalleryImageProps {
-  // image: {
-  src: string;
-  alt: string;
-  caption: string;
-  // }[];
-} /* eslint-disable @next/next/no-img-element */
-
-export function BlurFadeGallery({ gallery }: { gallery: GalleryImageProps[] }) {
-  const images = gallery.map((image, i) => {
-    const isLandscape = i % 2 === 0;
-    const width = isLandscape ? 800 : 600;
-    const height = isLandscape ? 600 : 800;
-    return {
-      url: `${image.src}`,
-      width,
-      height,
-      alt: `Random stock image ${i + 1}`,
-      aspectRatio: isLandscape ? "aspect-[4/3]" : "aspect-[3/4]",
-      caption: image.caption,
-    };
-  });
-
-  return (
-    <section id="photos">
-      <div className="columns-2 gap-4 sm:columns-3">
-        {images.map((image, idx) => (
-          <BlurFade key={image.url + idx} delay={0.25 + idx * 0.05} inView>
-            <div
-              className={`mb-4 ${image.aspectRatio} overflow-hidden rounded-lg group relative `}
-            >
-              <Image
-                className="size-full object-cover  transition-transform duration-300 group-hover:scale-105"
-                src={image.url}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                <p className="text-white font-medium">{image.caption}</p>
-              </div>
-            </div>
-          </BlurFade>
-        ))}
-      </div>
-    </section>
   );
 }

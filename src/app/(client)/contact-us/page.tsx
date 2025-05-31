@@ -1,76 +1,96 @@
-"use client";
-import { Button } from "@/components/ui/button";
 import HeroLayout from "@/layouts/heroLayout";
 import { Clock, MapPin, Phone, Mail } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import heroPic from "../../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
+import heroPic from "../../../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
 import Link from "next/link";
-import FooterSection from "@/components/footerSection";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import ContactUsForm from "@/app/_components/contact/contact-us-form";
+import Find from "@/app/_components/find";
 
-// Form schema
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
-  }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
-  phone: z.string().min(10, {
-    message: "Phone number must be at least 10 digits.",
-  }),
-  subject: z.string().min(5, {
-    message: "Subject must be at least 5 characters.",
-  }),
-  message: z.string().min(10, {
-    message: "Message must be at least 10 characters.",
-  }),
-});
+// Add metadata for better SEO
+export const metadata = {
+  title: "Contact Us | Perky Beans Coffee Shop - Pokhara, Nepal",
+  description:
+    "Get in touch with Perky Beans Coffee Shop in Pokhara. Visit our Lakeside location, call us, or send a message. Enjoy mountain views while sipping our specialty coffee.",
+  keywords: [
+    "Perky Beans contact",
+    "coffee shop Pokhara contact",
+    "Lakeside cafe phone number",
+    "Annapurna view cafe location",
+    "contact Perky Beans Nepal",
+    "directions to Perky Beans",
+    "Pokhara cafe reservation",
+    "Perky Beans opening hours",
+    "coffee shop near Fewa Lake",
+    "email Perky Beans cafe",
+    "Pokhara specialty coffee contact",
+    "Perky Beans feedback form",
+  ],
+};
 
+//TODO: FAQ
 export default function ContactPage() {
-  // Form definition
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    },
-  });
-
-  // Form submission handler
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // Here you would typically send the form data to your backend
-    alert("Thank you for your message! We'll get back to you soon.");
-    form.reset();
-  }
-
   return (
     <main className="flex flex-col min-h-screen">
+      {/* Schema.org Local Business markup */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CafeOrCoffeeShop",
+            name: "Perky Beans Coffee Shop",
+            image: "https://www.perkybeanscafe.com/assets/1.jpg",
+            telephone: "+977-61-XXXXXX",
+            email: "hello@perkybeanspokhara.com",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Lakeside Road",
+              addressLocality: "Pokhara",
+              addressRegion: "Gandaki Province",
+              postalCode: "33700",
+              addressCountry: "NP",
+            },
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: 28.2127396,
+              longitude: 83.9467529,
+            },
+            url: "https://www.perkybeanscafe.com/contact-us",
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday",
+                ],
+                opens: "07:00",
+                closes: "21:00",
+              },
+            ],
+            contactPoint: {
+              "@type": "ContactPoint",
+              telephone: "+977-61-XXXXXX",
+              contactType: "customer service",
+              availableLanguage: ["en", "ne"],
+            },
+          }),
+        }}
+      />
+
       {/* Hero Section */}
       <HeroLayout
         title="Contact Us"
-        description="We'd love to hear from you! Whether you have a question, feedback, or just want to say hello, feel free to reach out."
+        description="We'd love to hear from you! Whether you have a question, feedback, or just want to say hello, feel free to reach out to our Pokhara Lakeside coffee shop."
         image={heroPic.src}
       />
 
@@ -90,7 +110,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-medium ">Our Location</h3>
                     <p className="text-gray-600">
-                      123 Coffee Street, Brewville, BV 12345
+                      Hallan Chowk, Center Point Lakeside, Pokhara 33411 Nepal
                     </p>
                   </div>
                 </div>
@@ -101,8 +121,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-medium text-gray-900">Email Us</h3>
-                    <p className="text-gray-600">hello@yourcafe.com</p>
-                    <p className="text-gray-600">reservations@yourcafe.com</p>
+                    <p className="text-gray-600">perkybeanspokhara@gmail.com</p>
                   </div>
                 </div>
 
@@ -112,8 +131,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-medium ">Call Us</h3>
-                    <p className="text-gray-600">(123) 456-7890</p>
-                    <p className="text-gray-600">Mon-Fri: 9am-5pm</p>
+                    <p className="text-gray-600">+977-9804170252</p>
                   </div>
                 </div>
 
@@ -124,7 +142,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-medium ">Opening Hours</h3>
                     <p className="text-gray-600">
-                      Sunday - Saturday: 7am - 9pm
+                      Sunday - Saturday: 7:30am - 8:30pm
                     </p>
                   </div>
                 </div>
@@ -135,10 +153,11 @@ export default function ContactPage() {
                     href="https://www.facebook.com/perkybeanspokhara"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Visit our Facebook page"
                     className="bg-green-50 p-3 rounded-lg hover:bg-green-100 transition-all duration-300 border border-green-100 hover:border-green-200 hover:scale-110"
                   >
                     <svg
-                      className="h-6 w6 text-green-800"
+                      className="h-6 w-6 text-green-800"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                       aria-hidden="true"
@@ -154,6 +173,7 @@ export default function ContactPage() {
                     href="https://www.instagram.com/perkybeanspokhara/"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Follow us on Instagram"
                     className="bg-green-50 p-3 rounded-lg hover:bg-green-100 transition-all duration-300 border border-green-100 hover:border-green-200 hover:scale-110"
                   >
                     <svg
@@ -175,120 +195,11 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white rounded-xl shadow-md border p-8">
-            <h2 className="text-2xl font-semibold text-black font-sans mb-6">
-              Send Us a Message
-            </h2>
-            <Form {...form}>
-              <form
-                onSubmit={form.handleSubmit(onSubmit)}
-                className="space-y-6"
-              >
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-gray-700">Full Name</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="Your name"
-                          {...field}
-                          className="bg-gray-50 border-gray-200 focus:border-amber-500"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-gray-700">Email</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="your.email@example.com"
-                            {...field}
-                            className="bg-gray-50 border-gray-200 focus:border-amber-500"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-gray-700">Phone</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="(123) 456-7890"
-                            {...field}
-                            className="bg-gray-50 border-gray-200 focus:border-amber-500"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                <FormField
-                  control={form.control}
-                  name="subject"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-gray-700">Subject</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="What's this about?"
-                          {...field}
-                          className="bg-gray-50 border-gray-200 focus:border-amber-500"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-gray-700">Message</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Your message here..."
-                          rows={5}
-                          {...field}
-                          className="bg-gray-50 border-gray-200 focus:border-amber-500"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <Button
-                  type="submit"
-                  className="w-full  text-white py-6 text-base"
-                >
-                  Send Message
-                </Button>
-              </form>
-            </Form>
-          </div>
+          <ContactUsForm />
         </div>
 
-        <div className="bg-white  overflow-hidden w-full">
+        <div id="map" className="bg-white overflow-hidden w-full">
+          <h2 className="sr-only">Our Location on Map</h2>
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14063.28543239821!2d83.94675291673117!3d28.2127396245203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3995951e219b98ff%3A0xaea7a3eea61b12c4!2sPerky%20Beans!5e0!3m2!1sen!2snp!4v1747020903449!5m2!1sen!2snp"
             width="100%"
@@ -297,10 +208,12 @@ export default function ContactPage() {
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
+            title="Perky Beans Cafe Location Map"
+            aria-label="Google Maps showing Perky Beans location in Pokhara, Nepal"
           ></iframe>
         </div>
 
-        {/* FAQ Section */}
+        {/* FAQ Section with Schema markup */}
         <section className=" ">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
@@ -308,7 +221,8 @@ export default function ContactPage() {
                 Frequently Asked Questions
               </h2>
               <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-                Find answers to our most commonly asked questions.
+                Find answers to our most commonly asked questions about Perky
+                Beans Cafe in Pokhara.
               </p>
             </div>
 
@@ -324,50 +238,67 @@ export default function ContactPage() {
                 </AccordionItem>
               ))}
             </Accordion>
+
+            {/* FAQ Schema Markup */}
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: faq.answer,
+                    },
+                  })),
+                }),
+              }}
+            />
           </div>
         </section>
       </div>
 
-      <FooterSection
-        title="Thank You for Visiting Us!"
-        description="We appreciate your interest in Perky Beans. If you have any questions or need assistance, please don't hesitate to reach out."
-      >
-        {" "}
-        <Button className=" px-8 py-6 text-base">Find Our Location</Button>
-      </FooterSection>
+      <Find />
     </main>
   );
 }
-
 const faqs = [
   {
-    question: "Do you offer WiFi?",
+    question: "What makes organic coffee different from regular coffee?",
     answer:
-      "Yes, we offer free high-speed WiFi for all our customers. Just ask for the password at the counter.",
+      "Organic coffee is grown without harmful pesticides or synthetic chemicals, making it healthier. At Perky Beans, we serve organic coffee sourced from the hills of Nepal, known for its low acidity, mellow sweetness, and strong, well-balanced flavor.",
   },
   {
-    question: "Are you pet-friendly?",
+    question: "Is organic coffee healthier than regular coffee?",
     answer:
-      "We welcome well-behaved pets in our outdoor seating area. Service animals are welcome throughout the café.",
+      "Yes! Organic coffee contains more natural antioxidants and fewer chemical residues. It’s gentler on the stomach and may help reduce inflammation while boosting energy naturally.",
   },
   {
-    question: "Do you have gluten-free options?",
+    question: "Where is your coffee sourced from?",
     answer:
-      "Yes, we offer a selection of gluten-free pastries and food items. Please ask our staff for today's options.",
+      "Our beans are grown in the mid-western hills of Nepal, using traditional organic farming methods. This local sourcing supports small farmers and gives our coffee a distinct Nepali taste.",
   },
   {
-    question: "Can I book the café for private events?",
+    question: "Where is Perky Beans located?",
     answer:
-      "Yes, we offer private event bookings during evening hours. Please contact us for availability and pricing.",
+      "Perky Beans is a cozy cafe in Pokhara, located at Lakeside, Pokhara. We’ve been proudly serving locals and tourists since 2008 with a warm atmosphere, great food, and flavorful coffee.",
   },
   {
-    question: "Do you sell coffee beans to take home?",
+    question: "What’s on the menu at Perky Beans?",
     answer:
-      "We sell our freshly roasted beans by the bag. You can choose from our selection of single-origin and blended coffees.",
+      "Along with our organic coffee, we offer fruit salads, smoothie bowls, pancakes, set breakfasts, milkshakes, cold brews, and a full menu of both Western and Nepali dishes.",
   },
   {
-    question: "Do you offer catering services?",
+    question: "Is your café good for tourists visiting Pokhara?",
     answer:
-      "Yes, we provide catering for meetings, events, and special occasions. Please contact us at least 48 hours in advance.",
+      "Absolutely! Our café is tourist-friendly, with English-speaking staff, comfortable seating, Wi-Fi, and a relaxed vibe. Whether you're heading out on a trek or just relaxing by the lake, we’re a great stop.",
+  },
+  {
+    question: "What makes Perky Beans one of the best cafes in Pokhara?",
+    answer:
+      "We offer high-quality organic coffee, a relaxing atmosphere filled with green plants, friendly service, and a diverse menu. Plus, we’re locally owned and have been a part of the Pokhara community since 2008.",
   },
 ];
