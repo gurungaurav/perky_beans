@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import heroPic from "../../../../public/assets/hero.jpg";
+import heroPic from "../../../../public/assets/mainHero.jpg";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";

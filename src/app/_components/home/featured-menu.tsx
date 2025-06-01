@@ -1,7 +1,7 @@
 import { Coffee, CupSoda, Salad, Utensils } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import post1 from "../../../../public/assets/1.jpg";
+import post1 from "../../../../public/assets/Coffee.jpg";
 import post2 from "../../../../public/assets/Fresh fruit juice.jpg";
 import post3 from "../../../../public/assets/Fruit Salad.jpg";
 import post4 from "../../../../public/assets/Breakfastset.jpg";
@@ -83,16 +83,15 @@ export function FeaturedMenu() {
             Explore Our Menu
           </h2>
           <p className="text-lg text-gray-700">
-            Discover our most loved categories, from specialty coffee to fresh
-            salads and hearty mains.
+            Discover a delightful selection of coffee, drinks, salads, and mains
+            crafted with the freshest ingredients.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
           {menuCategories.map((cat) => (
-            <Link
+            <div
               key={cat.id}
-              href={cat.href}
               className="group bg-white rounded-xl shadow-md hover:shadow-lg border border-gray-100 transition-all overflow-hidden flex flex-col"
             >
               <div className="relative h-[20rem] w-full">
@@ -107,14 +106,14 @@ export function FeaturedMenu() {
                   {cat.icon}
                 </div>
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-center p-4">
+                {/* <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-center p-4">
                   <h3 className="text-xl font-bold text-white mb-2">
                     {cat.name}
                   </h3>
                   <p className="text-white text-sm">{cat.description}</p>
-                </div>
+                </div> */}
               </div>
-            </Link>
+            </div>
           ))}
         </div>
 

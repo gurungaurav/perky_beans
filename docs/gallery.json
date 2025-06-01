@@ -6,6 +6,31 @@
       "description": "A cozy cafe with a warm atmosphere.",
       "images": [
         {
+          "src": "/assets/gallery1.jpg",
+          "alt": "Cafe interior with wooden furniture",
+          "caption": "Cafe interior with wooden furniture"
+        },
+        {
+          "src": "/assets/per.jpg",
+          "alt": "Cafe view",
+          "caption": "Cafe view"
+        },
+        {
+          "src": "/assets/photo0jpg.jpg",
+          "alt": "Interior view of the cafe",
+          "caption": "Interior view of the cafe"
+        },
+        {
+          "src": "/assets/coff.png",
+          "alt": "Perky beans coffee",
+          "caption": "Perky beans coffee"
+        },
+        {
+          "src": "/assets/work.png",
+          "alt": "Working at the cafe",
+          "caption": "Working at the cafe"
+        },
+        {
           "src": "/assets/Breakfastset.jpg",
           "alt": "Cafe interior with wooden furniture",
           "caption": "Breakfast set with eggs, toast, and coffee"
@@ -24,6 +49,11 @@
           "src": "/assets/Grilled Croissant.jpg",
           "alt": "Cafe with outdoor seating",
           "caption": "Grilled croissant sandwich"
+        },
+        {
+          "src": "/assets/blogss.png",
+          "alt": "A selection of pastries on display",
+          "caption": "A selection of food on display"
         },
         {
           "src": "/assets/Fruit Salad.jpg",

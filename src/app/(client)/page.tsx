@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import bill from "../../../public/assets/Coffee.jpg";
+import bill from "../../../public/assets/perks.png";
 import Link from "next/link";
-import post1 from "../../../public/assets/Breakfast Set.jpg";
-import post2 from "../../../public/assets/Brown bread and eggs.jpg";
-import post3 from "../../../public/assets/Burger.jpg";
-import post4 from "../../../public/assets/Chapati wrap.jpg";
+import post1 from "../../../public/assets/gallery1.jpg";
+import post2 from "../../../public/assets/per.jpg";
+import post3 from "../../../public/assets/photo0jpg.jpg";
+import post4 from "../../../public/assets/coff.png";
 import HeroSection from "../_components/home/hero";
 import Testimonials from "../_components/home/testimonials";
 import { FeaturedMenu } from "../_components/home/featured-menu";
@@ -163,8 +163,8 @@ export default function Home() {
                 Follow Our Journey
               </h2>
               <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-                Join us on Instagram for daily doses of coffee inspiration,
-                behind-the-scenes moments, and special announcements.
+                Check our gallery for the latest updates, behind-the-scenes, and
+                special moments from Perky Beans Cafe.
               </p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -234,7 +234,7 @@ function AboutSection() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
           <h2 className="block lg:hidden text-3xl md:text-5xl  font-bold text-sage-900 ">
-            Our Story
+            About Us
           </h2>
           <div className="relative h-[300px] md:h-[400px] rounded-lg overflow-hidden">
             <Image

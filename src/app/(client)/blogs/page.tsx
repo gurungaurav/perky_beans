@@ -4,7 +4,7 @@ import { Calendar, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import HeroLayout from "@/layouts/heroLayout";
-import heroPic from "../../../../public/assets/Milkshakes.jpg";
+import heroPic from "../../../../public/assets/blogss.png";
 import FooterSection from "@/components/footerSection";
 import { getBlogPosts } from "@/actions/blog-actions";
 import NewsLetter from "@/app/_components/news-letter";
@@ -130,7 +130,7 @@ export default async function BlogPage({
       <HeroLayout
         image={heroPic.src}
         title="The Perky Beans Coffee Blog"
-        description="Your daily dose of coffee culture, brewing tips, and stories from our Pokhara lakeside cafe with Annapurna mountain views."
+        description="Explore the brewing techniques and stories from our cafe. Join us on a journey through the world of specialty coffee."
       />
 
       <div className="container mx-auto px-4 py-12 md:py-16  max-w-7xl min-h-screen">

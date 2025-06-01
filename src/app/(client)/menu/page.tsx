@@ -84,7 +84,7 @@ export default async function MenuPage() {
       <HeroLayout
         image={heroPic.src}
         title="Our Menu"
-        description="Organic Nepali coffee with a distinct Arabica flavor, roasted to medium"
+        description="Explore our diverse menu featuring organic Nepali coffee, delicious breakfast sets, smoothie bowls, and more. "
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-auto p-4">

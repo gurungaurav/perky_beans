@@ -42,7 +42,7 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               <Link
-                href="https://www.instagram.com/perkybeanspokhara/"
+                href="https://www.instagram.com/perkybeanscafe/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#3a5a3a] p-2 rounded-lg hover:bg-[#4d6e4d] transition-colors shadow-md"

@@ -1,6 +1,6 @@
 import HeroLayout from "@/layouts/heroLayout";
 import { Clock, MapPin, Phone, Mail } from "lucide-react";
-import heroPic from "../../../../public/assets/EdbknXlZmx1EAVwxJ5YoNBMp-image-maker (1).jpg";
+import heroPic from "../../../../public/assets/contac.png";
 import Link from "next/link";
 import {
   Accordion,
@@ -90,7 +90,7 @@ export default function ContactPage() {
       {/* Hero Section */}
       <HeroLayout
         title="Contact Us"
-        description="We'd love to hear from you! Whether you have a question, feedback, or just want to say hello, feel free to reach out to our Pokhara Lakeside coffee shop."
+        description="We'd love to hear from you! Whether you have questions, feedback, or just want to say hello, feel free to reach out or use the form below to send us a message."
         image={heroPic.src}
       />
 
