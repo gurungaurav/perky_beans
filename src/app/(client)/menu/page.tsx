@@ -6,11 +6,11 @@ import menu2 from "../../../../public/assets/Perky Beans_Menu 2025=Single_A3 Siz
 import MenuFooterSection from "@/app/_components/menu/footer";
 
 export const metadata = {
-  title: "Menu | Perky Beans Cafe Pokhara",
+  title: "Menu | Perky Beans Cafe",
   description:
     "Explore the Perky Beans Cafe menu: organic Nepali coffee, breakfast sets, smoothie bowls, burgers, and more. Download or share our full menu from Lakeside, Pokhara.",
   openGraph: {
-    title: "Menu | Perky Beans Cafe Pokhara",
+    title: "Menu | Perky Beans Cafe",
     description:
       "Discover our organic coffee, breakfast, and all-day menu at Perky Beans Cafe, Lakeside Pokhara. Download or share our menu.",
     url: "https://www.perkybeanscafe.com/menu",

@@ -7,7 +7,7 @@ import Find from "@/app/_components/find";
 
 // Add page-specific metadata
 export const metadata = {
-  title: "About Us | Perky Beans Cafe - Coffee with a View in Pokhara",
+  title: "About Us | Perky Beans Cafe - Best Cafe in Pokhara",
   description:
     "Discover the story behind Perky Beans - Pokhara's premier coffee destination since 2008. Learn about our sustainable sourcing, community values, and the team that brings you Nepal's finest coffee experience with Annapurna mountain views.",
   keywords: [
@@ -100,9 +100,9 @@ export default function AboutPage() {
               offering locally sourced coffee. Its cozy, artistic atmosphere
               features both indoor and outdoor seating. The discreet yet
               friendly staff efficiently serves a menu of Western and local
-              dishes. Popular choices include fruits salad,smoothie
-              bowl,pancakes, avocado toast,Chapatti Wrap and set breakfasts. Our
-              milkshakes ,Smoothies and cold brew, served in generous pitchers,
+              dishes. Popular choices include fruits salad, smoothie bowl,
+              pancakes, avocado toast, Chapatti Wrap and set breakfasts. Our
+              milkshakes, Smoothies and cold brew, served in generous pitchers,
               are also highly recommended. Reasonably priced and easily
               accessible, Perky Beans remains a favorite among tourists and
               locals.
