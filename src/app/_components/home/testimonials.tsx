@@ -157,6 +157,11 @@ export default function Testimonials() {
       </CarouselContent>
       <CarouselPrevious className="hidden md:flex" />
       <CarouselNext className="hidden md:flex" />
+      <div className=" md:hidden z-20 absolute -bottom-8 left-1/2  ">
+        {/* Centered carousel controls for mobile */}
+        <CarouselPrevious className="" />
+        <CarouselNext className="" />
+      </div>
     </Carousel>
   );
 
@@ -249,7 +254,7 @@ export default function Testimonials() {
 
           <TabsContent value="google">
             {renderCarousel(googleReviews)}
-            <div className="text-center mt-8">
+            <div className="text-center mt-16">
               <Link
                 href="https://search.google.com/local/reviews?placeid=ChIJ_5ibIR6VlTkRxBIbpu6jp64"
                 target="_blank"
@@ -270,7 +275,7 @@ export default function Testimonials() {
           </TabsContent>
           <TabsContent value="tripadvisor">
             {renderCarousel(tripAdvisorReviews)}
-            <div className="text-center mt-8">
+            <div className="text-center mt-16">
               <Link
                 href="https://www.tripadvisor.com/Restaurant_Review-g293891-d4006104-Reviews-Perky_Beans_Cafe-Pokhara_Gandaki_Zone_Western_Region.html"
                 target="_blank"

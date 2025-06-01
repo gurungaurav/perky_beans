@@ -1,4 +1,3 @@
-import { Coffee, CupSoda, Salad, Utensils } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import post1 from "../../../../public/assets/Coffee.jpg";
@@ -6,15 +5,19 @@ import post2 from "../../../../public/assets/Fresh fruit juice.jpg";
 import post3 from "../../../../public/assets/Fruit Salad.jpg";
 import post4 from "../../../../public/assets/Breakfastset.jpg";
 import Image from "next/image";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 // Menu category type
 type MenuCategory = {
   id: string;
   name: string;
-  description: string;
-  icon: React.ReactNode;
   image: string;
-  href: string;
 };
 
 // Display-only menu categories
@@ -22,38 +25,32 @@ const menuCategories: MenuCategory[] = [
   {
     id: "coffee",
     name: "Coffee",
-    description:
-      "Signature espresso, pour-overs, and specialty brews made from the finest beans.",
-    icon: <Coffee className="h-5 w-5 text-green-700" />,
     image: post1.src,
-    href: "/menu/coffee",
   },
   {
     id: "drinks",
     name: "Drinks",
-    description:
-      "Refreshing teas, cold brews, smoothies, and house-made sodas for every mood.",
-    icon: <CupSoda className="h-5 w-5 text-green-700" />,
     image: post2.src,
-    href: "/menu/drinks",
   },
   {
     id: "salads",
     name: "Salads",
-    description:
-      "Fresh, vibrant salads with local greens and creative dressings.",
-    icon: <Salad className="h-5 w-5 text-green-700" />,
     image: post3.src,
-    href: "/menu/salads",
   },
   {
-    id: "mains",
-    name: "Mains",
-    description:
-      "Hearty mains and café classics, perfect for breakfast, lunch, or dinner.",
-    icon: <Utensils className="h-5 w-5 text-green-700" />,
+    id: "wraps",
+    name: "Wraps",
     image: post4.src,
-    href: "/menu/mains",
+  },
+  {
+    id: "Salad",
+    name: "Salad",
+    image: post4.src,
+  },
+  {
+    id: "Smoothies",
+    name: "Smoothies",
+    image: post4.src,
   },
 ];
 
@@ -88,41 +85,55 @@ export function FeaturedMenu() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {menuCategories.map((cat) => (
-            <div
-              key={cat.id}
-              className="group bg-white rounded-xl shadow-md hover:shadow-lg border border-gray-100 transition-all overflow-hidden flex flex-col"
-            >
-              <div className="relative h-[20rem] w-full">
-                <Image
-                  src={cat.image}
-                  alt={cat.name}
-                  fill
-                  className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 "
-                  loading="lazy"
-                />
-                <div className="absolute top-3 left-3 bg-white/80 rounded-full p-2 shadow z-20">
-                  {cat.icon}
-                </div>
-                {/* Hover overlay */}
-                {/* <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-center p-4">
+        {/* <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"> */}
+        <Carousel opts={{ loop: true }} className=" relative">
+          <CarouselContent>
+            {menuCategories.map((cat) => (
+              <CarouselItem
+                key={cat.id}
+                className="w-full md:basis-1/2 lg:basis-1/4 "
+              >
+                <div
+                  // key={cat.id}
+                  className="group bg-white rounded-xl shadow-md hover:shadow-lg border border-gray-100 transition-all overflow-hidden flex flex-col"
+                >
+                  <div className="relative h-[20rem] w-full">
+                    <Image
+                      src={cat.image}
+                      alt={cat.name}
+                      fill
+                      className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 "
+                      loading="lazy"
+                    />
+
+                    {/* Hover overlay */}
+                    {/* <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-center p-4">
                   <h3 className="text-xl font-bold text-white mb-2">
                     {cat.name}
                   </h3>
                   <p className="text-white text-sm">{cat.description}</p>
                 </div> */}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center flex justify-center">
-          <Link href="/menu" className="flex items-center">
-            <Button className="px-8 py-6 text-base">View Full Menu</Button>
-          </Link>
-        </div>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden md:flex" />
+          <CarouselNext className="hidden md:flex" />
+          <div className=" md:hidden z-20 absolute -bottom-8 left-1/2  ">
+            {/* Centered carousel controls for mobile */}
+            <CarouselPrevious className="" />
+            <CarouselNext className="" />
+          </div>
+        </Carousel>
       </div>
+
+      <div className="text-center flex justify-center mt-16">
+        <Link href="/menu" className="flex items-center">
+          <Button className="px-8 py-6 text-base">View Full Menu</Button>
+        </Link>
+      </div>
+      {/* </div> */}
     </section>
   );
 }

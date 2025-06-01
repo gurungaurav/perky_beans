@@ -11,6 +11,7 @@ import Image from "next/image";
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,7 +57,7 @@ export default function Navbar() {
             className="rounded-full w-20 h-20 md:w-24 md:h-24 object-cover "
           />
           {/* <Coffee className="h-6 w-6 text-green-700" />
-          <span className="text-xl font-bold">PerkyBeans</span> */}
+            <span className="text-xl font-bold">PerkyBeans</span> */}
         </Link>
         <div className="hidden md:flex">
           <NavLinks links={secondaryLinks} />
@@ -68,12 +69,11 @@ export default function Navbar() {
             <span className="sr-only">Toggle menu</span>
             {/* </Button> */}
           </SheetTrigger>
-          <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+          <SheetContent side="top" className="md:hidden p-0">
             <DialogTitle className="sr-only">Navigation Menu</DialogTitle>
-
             <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between  py-4 pl-4">
-                {/* <Link
+              <div className="flex items-center justify-between px-6 py-4 border-b border-green-100">
+                <Link
                   href="/"
                   className="flex items-center gap-2"
                   onClick={() => setIsOpen(false)}
@@ -81,67 +81,46 @@ export default function Navbar() {
                   <Image
                     src={perkyBeansLogo}
                     alt="Perky Beans Logo"
-                    width={50}
-                    height={50}
+                    width={70}
+                    height={70}
                     className="rounded-full"
                   />
-                  <div className="bg-green-100 p-1 rounded-full">
-                    <Coffee className="h-6 w-6 text-green-700" />
-                  </div>
-                  <span className=" text-xl font-bold">Perky Beans</span>
-                </Link> */}
-                {/* <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <X className="h-6 w-6" />
-                  <span className="sr-only">Close menu</span>
-                </Button> */}
+                  <span className="text-xl font-bold text-green-800">
+                    Perky Beans
+                  </span>
+                </Link>
+                {/* Close button can be added here if desired */}
               </div>
-              <nav className="flex flex-col gap-4 py-6 pl-4">
-                <Link
-                  href="/"
-                  className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Home
-                </Link>
-                <Link
-                  href="/about-us"
-                  className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
-                  onClick={() => setIsOpen(false)}
-                >
-                  About
-                </Link>
-                <Link
-                  href="/menu"
-                  className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Menu
-                </Link>
-                <Link
-                  href="/gallery"
-                  className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Gallery
-                </Link>
-                <Link
-                  href="/blog"
-                  className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Blog
-                </Link>
-                <Link
-                  href="/contact-us"
-                  className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Contact
-                </Link>
+              <nav className="flex flex-col gap-1 ">
+                {[
+                  { href: "/", label: "Home" },
+                  { href: "/about-us", label: "About" },
+                  { href: "/menu", label: "Menu" },
+                  { href: "/gallery", label: "Gallery" },
+                  { href: "/blogs", label: "Blog" },
+                  { href: "/contact-us", label: "Contact" },
+                ].map((link) => {
+                  const isActive =
+                    pathname === link.href ||
+                    (link.href === "/blogs" && pathname.startsWith("/blogs"));
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className={`flex items-center px-6 py-3 text-lg font-medium transition-colors border-l-4 ${
+                        isActive
+                          ? "bg-green-50 border-green-700 text-green-800 "
+                          : "border-transparent text-gray-700 hover:bg-green-100 hover:text-green-800"
+                      }`}
+                    >
+                      {link.label}
+                      {/* {isActive && (
+                        <span className="ml-2 inline-block w-2 h-2 bg-green-700 rounded-full"></span>
+                      )} */}
+                    </Link>
+                  );
+                })}
               </nav>
             </div>
           </SheetContent>
