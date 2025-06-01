@@ -14,8 +14,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
 export default function ContactUsForm() {
+  const [lastSubmit, setLastSubmit] = useState<number>(0);
+  const [submitCount, setSubmitCount] = useState<number>(0);
+
   // Form schema
   const formSchema = z.object({
     name: z.string().min(2, {
@@ -24,9 +28,9 @@ export default function ContactUsForm() {
     email: z.string().email({
       message: "Please enter a valid email address.",
     }),
-    phone: z.string().min(10, {
-      message: "Phone number must be at least 10 digits.",
-    }),
+    phone: z
+      .string()
+      .regex(/^\d{10}$/, "Phone number must be exactly 10 digits"),
     subject: z.string().min(5, {
       message: "Subject must be at least 5 characters.",
     }),
@@ -48,8 +52,23 @@ export default function ContactUsForm() {
   });
 
   // Form submission handler
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  function onSubmit() {
+    const now = Date.now();
+    if (submitCount >= 5 && now - lastSubmit < 60_000) {
+      form.reset();
+      toast.error(
+        "You have reached the limit. Please wait before submitting again."
+      );
+      return;
+    }
+
+    if (now - lastSubmit > 60_000) {
+      setSubmitCount(1);
+    } else {
+      setSubmitCount(submitCount + 1);
+    }
+    setLastSubmit(now);
+
     // Here you would typically send the form data to your backend
     toast.success("Thank you for your message! We'll get back to you soon.");
     form.reset();

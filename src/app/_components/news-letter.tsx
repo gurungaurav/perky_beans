@@ -1,23 +1,37 @@
 "use client";
-import { subscribeToNewsletter } from "@/actions/news-letter-actions";
 import { Button } from "@/components/ui/button";
 import React, { useState } from "react";
 import { toast } from "sonner";
 
 export default function NewsLetter() {
   const [email, setEmail] = useState<string>("");
+  const [lastSubmit, setLastSubmit] = useState<number>(0);
+  const [submitCount, setSubmitCount] = useState<number>(0);
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission logic here
-    const response = await subscribeToNewsletter(email);
+    const now = Date.now();
 
-    if (response.success) {
-      toast.success(response.message);
-      setEmail("");
-    } else {
-      toast.error(response.message);
+    if (submitCount >= 5 && now - lastSubmit < 60_000) {
+      toast.error(
+        "You have reached the limit. Please wait before subscribing again."
+      );
+      return;
     }
+
+    if (!email) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    if (now - lastSubmit > 60_000) {
+      setSubmitCount(1);
+    } else {
+      setSubmitCount(submitCount + 1);
+    }
+    setLastSubmit(now);
+    setEmail("");
+    toast.success("Thank you for subscribing!");
   };
 
   return (

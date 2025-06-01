@@ -91,14 +91,14 @@ export default async function MenuPage() {
         <Image
           src={menu1}
           alt="Menu Page 1"
-          className="w-full h-auto object-cover rounded-lg shadow-md"
+          className="w-full h-auto object-cover rounded-lg shadow-md border"
           width={1200}
           height={600}
         />
         <Image
           src={menu2}
           alt="Menu Page 2"
-          className="w-full h-auto object-cover rounded-lg shadow-md"
+          className="w-full h-auto object-cover rounded-lg shadow-md border"
           width={1200}
           height={600}
         />
