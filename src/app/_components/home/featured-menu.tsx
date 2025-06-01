@@ -4,6 +4,10 @@ import post1 from "../../../../public/assets/Coffee.jpg";
 import post2 from "../../../../public/assets/Fresh fruit juice.jpg";
 import post3 from "../../../../public/assets/Fruit Salad.jpg";
 import post4 from "../../../../public/assets/Breakfastset.jpg";
+import post5 from "../../../../public/assets/puri-tarkari.jpg";
+import post6 from "../../../../public/assets/Sandwich.jpg";
+import post7 from "../../../../public/assets/Pancake with seasonal fruits cocktail.jpg";
+
 import Image from "next/image";
 import {
   Carousel,
@@ -43,14 +47,19 @@ const menuCategories: MenuCategory[] = [
     image: post4.src,
   },
   {
-    id: "Salad",
-    name: "Salad",
-    image: post4.src,
+    id: "puri-tarkari",
+    name: "Puri Tarkari",
+    image: post5.src,
   },
   {
-    id: "Smoothies",
-    name: "Smoothies",
-    image: post4.src,
+    id: "Sandwiches",
+    name: "Sandwiches",
+    image: post6.src,
+  },
+  {
+    id: "pancakes",
+    name: "Pancakes",
+    image: post7.src,
   },
 ];
 
