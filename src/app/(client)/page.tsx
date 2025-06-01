@@ -13,8 +13,7 @@ import NewsLetter from "../_components/news-letter";
 import FooterSection from "@/components/footerSection";
 
 export const metadata = {
-  title:
-    "Perky Beans Cafe | Best Coffee in Pokhara Lakeside with Annapurna Views",
+  title: "Perky Beans Cafe | Best Cafe in Pokhara ",
   description:
     "Specialty coffee, homemade pastries & stunning Fewa Lake views at Perky Beans - Pokhara's coziest coffee shop near Hallan Chowk. Open daily 7AM-8PM with authentic Nepali organic coffee and mountain vistas.",
   keywords: [

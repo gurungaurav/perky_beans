@@ -67,7 +67,7 @@ export default function HeroSection() {
               <Button
                 variant="outline"
                 size="lg"
-                className="text-white border-white hover:bg-white/10 px-8 py-6 text-base"
+                className="text-white border-white hover:bg-white/10 px-8 py-6 duration-300 text-base cursor-pointer"
               >
                 Find Us
               </Button>
