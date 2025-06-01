@@ -88,6 +88,15 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/about-us"
+                  className="text-[#d1e0d1] hover:text-[#e8c887] transition-colors flex items-center group"
+                >
+                  <span className="w-2 h-2 bg-[#e8c887] rounded-full mr-3  transition-opacity"></span>
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/gallery"
                   className="text-[#d1e0d1] hover:text-[#e8c887] transition-colors flex items-center group"
                 >
@@ -97,7 +106,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/blog"
+                  href="/blogs"
                   className="text-[#d1e0d1] hover:text-[#e8c887] transition-colors flex items-center group"
                 >
                   <span className="w-2 h-2 bg-[#e8c887] rounded-full mr-3 transition-opacity"></span>
@@ -106,7 +115,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href="/contact-us"
                   className="text-[#d1e0d1] hover:text-[#e8c887] transition-colors flex items-center group"
                 >
                   <span className="w-2 h-2 bg-[#e8c887] rounded-full mr-3 transition-opacity"></span>
@@ -128,7 +137,7 @@ export function Footer() {
               </li>
               <li className="flex items-center">
                 <span className="w-2 h-2 bg-[#e8c887] rounded-full mr-3 transition-opacity"></span>
-                <span>Blended Choclate Latte</span>
+                <span>Blended Chocolate Latte</span>
               </li>
               <li className="flex items-center">
                 <span className="w-2 h-2 bg-[#e8c887] rounded-full mr-3 transition-opacity"></span>
@@ -141,6 +150,10 @@ export function Footer() {
               <li className="flex items-center">
                 <span className="w-2 h-2 bg-[#e8c887] rounded-full mr-3 transition-opacity"></span>
                 <span>Espresso</span>
+              </li>
+              <li className="flex items-center">
+                <span className="w-2 h-2 bg-[#e8c887] rounded-full mr-3 transition-opacity"></span>
+                <span>Protein Peanut Butter</span>
               </li>
             </ul>
           </div>
