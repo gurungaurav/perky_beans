@@ -1,4 +1,4 @@
-import heroPic from "../../../../public/assets/perr.png";
+import heroPic from "../../../../public/assets/aboutt.jpeg";
 import HeroLayout from "@/layouts/heroLayout";
 import Find from "@/app/_components/find";
 // import old from "../../../../public/assets/Perky_beans_old.jpg";
