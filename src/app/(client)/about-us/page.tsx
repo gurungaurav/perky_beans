@@ -1,9 +1,9 @@
-import heroPic from "../../../../public/assets/1.jpg";
+import heroPic from "../../../../public/assets/perr.png";
 import HeroLayout from "@/layouts/heroLayout";
 import Find from "@/app/_components/find";
-import old from "../../../../public/assets/Perky_beans_old.jpg";
-import recent from "../../../../public/assets/gallery1.jpg";
-import Image from "next/image";
+// import old from "../../../../public/assets/Perky_beans_old.jpg";
+// import recent from "../../../../public/assets/gallery1.jpg";
+// import Image from "next/image";
 
 // Add page-specific metadata
 export const metadata = {
@@ -85,7 +85,7 @@ export default function AboutPage() {
       <HeroLayout
         image={heroPic.src}
         title="About Us"
-        description="Discover the story behind Perky Beans, our values, and the team that makes it all happen in the heart of Pokhara."
+        description="Discover the story behind Perky Beans - your favorite coffee shop in Pokhara since 2008. "
       />
 
       {/* Our Story Section */}
@@ -115,8 +115,7 @@ export default function AboutPage() {
               taking in the natural beauty that surrounds us.
             </p> */}
           </div>
-          <ol className="relative border-l-4 border-green-200  mx-auto">
-            {/* Old Perky Beans */}
+          {/* <ol className="relative border-l-4 border-green-200  mx-auto">
             <li className="mb-16 ml-6 flex flex-col md:flex-row items-center md:items-start">
               <span className="absolute -left-5 flex items-center justify-center w-10 h-10 bg-green-100 rounded-full ring-4 ring-white">
                 <span className="block w-4 h-4 bg-green-600 rounded-full"></span>
@@ -142,7 +141,6 @@ export default function AboutPage() {
                 </p>
               </div>
             </li>
-            {/* Current Perky Beans */}
             <li className="ml-6 flex flex-col md:flex-row items-center md:items-start">
               <span className="absolute -left-5 flex items-center justify-center w-10 h-10 bg-green-100 rounded-full ring-4 ring-white">
                 <span className="block w-4 h-4 bg-green-600 rounded-full"></span>
@@ -167,7 +165,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </li>
-          </ol>
+          </ol> */}
         </div>
       </section>
 

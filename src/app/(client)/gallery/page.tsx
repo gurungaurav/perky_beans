@@ -1,5 +1,5 @@
 import HeroLayout from "@/layouts/heroLayout";
-import heroPic from "../../../../public/assets/gallery1.jpg";
+import heroPic from "../../../../public/assets/gal.png";
 import { getGalleryData } from "@/actions/gallery-actions";
 import FooterSection from "@/components/footerSection";
 import { Button } from "@/components/ui/button";
@@ -54,7 +54,7 @@ export default async function GalleryPage() {
       <HeroLayout
         image={heroPic.src}
         title="Gallery"
-        description="Explore our cozy café, delicious food, and vibrant events."
+        description="Explore the vibrant atmosphere of Perky Beans Cafe through our photo gallery. "
       />
 
       {/* Gallery Section */}
