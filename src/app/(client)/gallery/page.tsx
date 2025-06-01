@@ -9,7 +9,7 @@ import { BlurFadeGallery } from "@/app/_components/gallery";
 
 // Add metadata for better SEO
 export const metadata = {
-  title: "Photo Gallery | Perky Beans Cafe Pokhara - Coffee & Mountain Views",
+  title: "Photo Gallery | Perky Beans Cafe - Coffee & Mountain Views",
   description:
     "Explore the vibrant atmosphere of Perky Beans Cafe in Pokhara through our gallery. See our cozy interior, delicious coffee creations, homemade pastries, and stunning Annapurna mountain views from Lakeside.",
   keywords: [

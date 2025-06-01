@@ -13,9 +13,9 @@ import Find from "@/app/_components/find";
 
 // Add metadata for better SEO
 export const metadata = {
-  title: "Contact Us | Perky Beans Coffee Shop - Pokhara, Nepal",
+  title: "Contact Us | Perky Beans Cafe - Pokhara, Nepal",
   description:
-    "Get in touch with Perky Beans Coffee Shop in Pokhara. Visit our Lakeside location, call us, or send a message. Enjoy mountain views while sipping our specialty coffee.",
+    "Get in touch with Perky Beans Cafe in Pokhara. Visit our Lakeside location, call us, or send a message. Enjoy mountain views while sipping our specialty coffee.",
   keywords: [
     "Perky Beans contact",
     "coffee shop Pokhara contact",

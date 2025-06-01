@@ -11,8 +11,7 @@ import NewsLetter from "@/app/_components/news-letter";
 
 // Add metadata for better SEO
 export const metadata = {
-  title:
-    "Coffee Blog | Perky Beans Cafe Pokhara - Brewing Tips & Coffee Culture",
+  title: "Coffee Blog | Perky Beans Cafe - Brewing Tips & Coffee Culture",
   description:
     "Explore coffee culture, brewing techniques, and Nepali coffee insights on the Perky Beans blog. Discover expert tips, behind-the-scenes stories, and updates from our Pokhara lakeside cafe.",
   keywords: [
@@ -74,7 +73,7 @@ export default async function BlogPage({
             headline: "Perky Beans Coffee Blog",
             description:
               "Your source for coffee culture, brewing techniques, and stories from Pokhara's favorite coffee shop.",
-            image: "https://www.perkybeanscafe.com/assets/a.jpg",
+            // image: "https://www.perkybeanscafe.com/assets/a.jpg",
             publisher: {
               "@type": "Organization",
               name: "Perky Beans Cafe",
