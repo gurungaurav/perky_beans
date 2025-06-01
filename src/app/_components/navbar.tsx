@@ -108,7 +108,7 @@ export default function Navbar() {
                   Home
                 </Link>
                 <Link
-                  href="/about"
+                  href="/about-us"
                   className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
                   onClick={() => setIsOpen(false)}
                 >
@@ -136,7 +136,7 @@ export default function Navbar() {
                   Blog
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/contact-us"
                   className="text-lg font-medium transition-colors hover:text-green-700 pl-2 border-l-2 border-transparent hover:border-green-500"
                   onClick={() => setIsOpen(false)}
                 >
